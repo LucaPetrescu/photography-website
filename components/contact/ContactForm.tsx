@@ -1,6 +1,13 @@
 "use client";
 
-import { useActionState, useId, useState, type FormEvent } from "react";
+import {
+  useActionState,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 import Link from "next/link";
 import { AlertCircle, CheckCircle2 } from "lucide-react";
 import { submitContact } from "@/app/contact/actions";
@@ -8,6 +15,7 @@ import {
   contactInitialState,
   contactSchema,
   PROJECT_TYPES,
+  type ContactInput,
 } from "@/lib/validation";
 import { siteConfig } from "@/lib/siteConfig";
 import { cn } from "@/lib/cn";
@@ -32,14 +40,20 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   );
 }
 
-const FIELDS = ["name", "email", "projectType", "message"] as const;
-type FieldName = (typeof FIELDS)[number];
+type FieldName = keyof ContactInput;
 type ClientErrors = Partial<Record<FieldName, string>>;
 
-/**
- * Same schema the Server Action uses, so client feedback cannot drift from the
- * authoritative rules or their wording.
- */
+const FIELD_KEYS: Record<FieldName, true> = {
+  name: true,
+  email: true,
+  projectType: true,
+  message: true,
+};
+
+const FIELDS = Object.keys(FIELD_KEYS) as FieldName[];
+
+const MESSAGE_SETTLE_MS = 1000;
+
 function validateField(field: FieldName, value: string): string | undefined {
   const result = contactSchema.shape[field].safeParse(value);
   return result.success ? undefined : result.error.issues[0]?.message;
@@ -60,11 +74,6 @@ function readForm(form: HTMLFormElement): Record<FieldName, string> {
   };
 }
 
-/**
- * Contact form driven by React 19 useActionState over the submitContact Server
- * Action. Renders inline field errors (aria-live), pending state (via
- * SubmitButton), and a success panel. A mailto: fallback is always present.
- */
 export function ContactForm() {
   const [state, formAction] = useActionState(
     submitContact,
@@ -88,15 +97,23 @@ export function ContactForm() {
     {},
   );
 
+  const [announcedCount, setAnnouncedCount] = useState<number | null>(null);
+
+  const messageTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearMessageTimer = () => {
+    if (messageTimer.current) {
+      clearTimeout(messageTimer.current);
+      messageTimer.current = null;
+    }
+  };
+
+  useEffect(() => clearMessageTimer, []);
+
   const formError = state.ok ? undefined : state.formError;
   const values = state.ok ? undefined : state.values;
   const serverErrors = state.ok ? {} : state.errors;
 
-  /**
-   * While a field has been validated on the client, its verdict wins — that is
-   * what lets a stale server error disappear as soon as the input is fixed.
-   * Before any interaction (or after a fresh submit), server errors show.
-   */
   const fieldError = (field: FieldName): string | undefined => {
     if (clientErrors[field]) return clientErrors[field];
     if (touched[field]) return undefined;
@@ -122,7 +139,31 @@ export function ContactForm() {
     revalidate(field, value);
   };
 
+  const handleMessageChange = (value: string) => {
+    clearMessageTimer();
+
+    if (!validateField("message", value)) {
+      setClientErrors((prev) => {
+        const next = { ...prev };
+        delete next.message;
+        return next;
+      });
+      return;
+    }
+
+    messageTimer.current = setTimeout(() => {
+      setTouched((prev) => ({ ...prev, message: true }));
+      revalidate("message", value);
+    }, MESSAGE_SETTLE_MS);
+  };
+
+  const handleMessageBlur = (value: string) => {
+    clearMessageTimer();
+    handleBlur("message", value);
+  };
+
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    clearMessageTimer();
     const data = readForm(event.currentTarget);
     const next: ClientErrors = {};
 
@@ -134,6 +175,7 @@ export function ContactForm() {
       event.preventDefault();
       setTouched({ name: true, email: true, projectType: true, message: true });
       setClientErrors(next);
+      setAnnouncedCount(Object.values(next).filter(Boolean).length);
       return;
     }
 
@@ -141,18 +183,13 @@ export function ContactForm() {
     // verdict (and any send error) is what the next render shows.
     setTouched({});
     setClientErrors({});
+    setAnnouncedCount(null);
   };
 
   const nameError = fieldError("name");
   const emailError = fieldError("email");
   const projectTypeError = fieldError("projectType");
   const messageError = fieldError("message");
-  const shownErrorCount = [
-    nameError,
-    emailError,
-    projectTypeError,
-    messageError,
-  ].filter(Boolean).length;
 
   if (state.ok) {
     return (
@@ -289,10 +326,8 @@ export function ContactForm() {
           rows={6}
           placeholder="Tell me about the project, dates, and location."
           defaultValue={values?.message ?? ""}
-          onBlur={(event) => handleBlur("message", event.currentTarget.value)}
-          onChange={(event) =>
-            handleChange("message", event.currentTarget.value)
-          }
+          onBlur={(event) => handleMessageBlur(event.currentTarget.value)}
+          onChange={(event) => handleMessageChange(event.currentTarget.value)}
           aria-invalid={messageError ? "true" : undefined}
           aria-describedby={messageError ? ids.messageErr : undefined}
           className={cn(
@@ -332,12 +367,11 @@ export function ContactForm() {
         </span>
       </div>
 
-      {/* Live region: announces form-level errors and error counts to SR users. */}
       <p id={ids.status} aria-live="polite" className="sr-only">
         {formError
           ? formError
-          : shownErrorCount > 0
-            ? `There ${shownErrorCount === 1 ? "is 1 problem" : `are ${shownErrorCount} problems`} with the form.`
+          : announcedCount !== null && announcedCount > 0
+            ? `There ${announcedCount === 1 ? "is 1 problem" : `are ${announcedCount} problems`} with the form.`
             : ""}
       </p>
 
