@@ -10,14 +10,10 @@ import { cn } from "@/lib/cn";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 
-/** "Gallery" and "Services" render together as one dropdown in the desktop nav. */
 const GALLERY_GROUP_HREFS = ["/gallery", "/services"];
 
-/**
- * Fixed top navigation — transparent over the void by default, fading to
- * surface-dark with a hairline border once the page scrolls (The Void Rule
- * still holds: this is a scroll-state chrome change, not a light section).
- */
+const GALLERY_GROUP_LABEL = "What I Do";
+
 export function SiteHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -56,7 +52,7 @@ export function SiteHeader() {
 
         <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
           {siteConfig.nav.map((item) => {
-            // "Services" renders inside the Gallery dropdown, not as its own link.
+            // "Services" renders inside the "What I Do" dropdown, not as its own link.
             if (item.href === "/services") return null;
 
             if (item.href === "/gallery") {
@@ -70,7 +66,7 @@ export function SiteHeader() {
                         : "text-muted hover:text-text",
                     )}
                   >
-                    {item.label}
+                    {GALLERY_GROUP_LABEL}
                     <ChevronDown
                       size={13}
                       strokeWidth={1.75}
