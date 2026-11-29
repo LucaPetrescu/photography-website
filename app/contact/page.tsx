@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { ContactSuccess } from "@/components/contact/ContactSuccess";
 import { siteConfig } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
@@ -31,7 +32,13 @@ const contactMethods = [
   },
 ];
 
-export default function ContactPage() {
+type ContactPageProps = {
+  searchParams: Promise<{ sent?: string }>;
+};
+
+export default async function ContactPage({ searchParams }: ContactPageProps) {
+  const { sent } = await searchParams;
+
   return (
     <div className="pt-16">
       <Container>
@@ -102,9 +109,7 @@ export default function ContactPage() {
             </div>
           </aside>
 
-          <div>
-            <ContactForm />
-          </div>
+          <div>{sent === "1" ? <ContactSuccess /> : <ContactForm />}</div>
         </div>
       </Container>
     </div>
