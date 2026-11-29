@@ -9,14 +9,6 @@ import {
   type ContactFieldErrors,
 } from "@/lib/validation";
 
-/**
- * Contact form Server Action. Signature matches useActionState:
- * (prevState, formData) => nextState.
- *
- * Flow: honeypot check → Zod validation → send via Resend → typed result.
- * The Resend client is created lazily and only when a key is present, so the
- * build (SSG) succeeds without the secret.
- */
 export async function submitContact(
   _prevState: ContactState,
   formData: FormData,
@@ -43,8 +35,6 @@ export async function submitContact(
 
   const { name, email, projectType, message } = parsed.data;
 
-  // 4. Send via Resend. Guard the client init so a missing key is handled
-  //    gracefully at runtime (and never breaks the build).
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
     return {

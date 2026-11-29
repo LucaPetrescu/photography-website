@@ -28,11 +28,6 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   );
 }
 
-/**
- * Contact form driven by React 19 useActionState over the submitContact Server
- * Action. Renders inline field errors (aria-live), pending state (via
- * SubmitButton), and a success panel. A mailto: fallback is always present.
- */
 export function ContactForm() {
   const [state, formAction] = useActionState(
     submitContact,
