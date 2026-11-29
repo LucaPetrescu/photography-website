@@ -45,6 +45,9 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: __dirname,
   },
+  outputFileTracingIncludes: {
+    "/*": ["./emails/**/*"],
+  },
   async headers() {
     return [
       {

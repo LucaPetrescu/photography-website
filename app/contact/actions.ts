@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { Resend } from "resend";
 import { siteConfig } from "@/lib/siteConfig";
+import { renderIntakeEmail, renderReceiptEmail } from "@/lib/emailTemplates";
 import {
   contactSchema,
   type ContactState,
@@ -70,22 +71,25 @@ export async function submitContact(
   const to = process.env.CONTACT_TO_EMAIL ?? siteConfig.email;
   const from = process.env.CONTACT_FROM_EMAIL ?? "onboarding@resend.dev";
 
+  const resend = new Resend(apiKey);
+
   try {
-    const resend = new Resend(apiKey);
+    const intake = renderIntakeEmail({
+      firstName,
+      lastName,
+      email,
+      phone,
+      projectType,
+      message,
+    });
+
     const { error } = await resend.emails.send({
       from: `${siteConfig.brand} <${from}>`,
       to,
       replyTo: email,
       subject: `[Portfolio] ${projectType} — ${firstName} ${lastName}`,
-      text: [
-        `First name: ${firstName}`,
-        `Last name: ${lastName}`,
-        `Email: ${email}`,
-        `Phone: ${phone}`,
-        `Project type: ${projectType}`,
-        "",
-        message,
-      ].join("\n"),
+      html: intake.html,
+      text: intake.text,
     });
 
     if (error) {
@@ -105,8 +109,30 @@ export async function submitContact(
     };
   }
 
-  // Post/Redirect/Get: a refresh cannot resubmit, and /contact without the
-  // `sent` flag always renders a fresh form — including when the visitor clicks
-  // "Contact" in the nav while the success panel is showing.
+  if (!from.endsWith("@resend.dev")) {
+    try {
+      const receipt = renderReceiptEmail({ projectType, message });
+
+      const { error } = await resend.emails.send({
+        from: `${siteConfig.brand} <${from}>`,
+        to: email,
+        replyTo: siteConfig.email,
+        subject: `Got your message — ${siteConfig.brand}`,
+        html: receipt.html,
+        text: receipt.text,
+      });
+
+      if (error) {
+        console.warn(`Client confirmation failed: ${error.message}`);
+      }
+    } catch (cause) {
+      console.warn("Client confirmation failed:", cause);
+    }
+  } else {
+    console.warn(
+      "Client confirmation skipped: CONTACT_FROM_EMAIL uses Resend's test sender. Verify a domain to enable it.",
+    );
+  }
+
   redirect("/contact?sent=1");
 }

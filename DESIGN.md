@@ -284,7 +284,7 @@ A 3-column masonry-style grid (2 columns on tablet, 1 on mobile). Images maintai
 
 ### Contact Page
 
-Split layout: contact form on the left, contact information on the right. The form includes name, email, project type dropdown, and message textarea. Contact info shows email, phone, and location with simple icons.
+Split layout: contact form on the left, contact information on the right. The form includes first name, last name, email, phone, project type dropdown, and message textarea. Contact info shows email, phone, and location with simple icons.
 
 ### Gear Page ("The Kit")
 
@@ -616,7 +616,7 @@ I will get in contact with you within 2–3 days.
 
 ### Incoming Message Card — `client-intake-card.html`
 
-The internal counterpart: one screen for recording a message the moment it lands, before replying. Four fields, nothing else.
+The internal counterpart: one screen for recording a message the moment it lands, before replying. Five fields, nothing else.
 
 **Fields:**
 
@@ -624,6 +624,7 @@ The internal counterpart: one screen for recording a message the moment it lands
 |-------|-------------|---------|
 | From | `[name, last name]` | Who wrote |
 | Email | `[where it came from]` | Which address or channel it arrived on |
+| Phone | `[phone number]` | Where to call back |
 | Event type | `[portrait / couple / family / wedding / corporate / other]` | What the enquiry is for |
 | The message that they wrote | Five ruled lines | Their words, kept intact |
 
@@ -643,7 +644,7 @@ The internal counterpart: one screen for recording a message the moment it lands
 - **Do** keep both templates monochrome. Every value comes from the tokens above.
 - **Do** restate the client's own words in the confirmation email. Quoting them back is the proof of receipt.
 - **Do** mark every placeholder with a dashed underline so nothing ships half-filled.
-- **Do** keep the card to its four fields. It is a record of the message, not a project brief.
+- **Do** keep the card to its five fields. It is a record of the message, not a project brief.
 
 **Don't:**
 
