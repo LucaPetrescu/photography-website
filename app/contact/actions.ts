@@ -7,16 +7,23 @@ import {
   contactSchema,
   type ContactState,
   type ContactFieldErrors,
+  type ContactValues,
 } from "@/lib/validation";
 
-/**
- * Contact form Server Action. Signature matches useActionState:
- * (prevState, formData) => nextState.
- *
- * Flow: honeypot check → Zod validation → send via Resend → typed result.
- * The Resend client is created lazily and only when a key is present, so the
- * build (SSG) succeeds without the secret.
- */
+function submittedValues(formData: FormData): ContactValues {
+  const read = (key: keyof ContactValues) => {
+    const value = formData.get(key);
+    return typeof value === "string" ? value : "";
+  };
+
+  return {
+    name: read("name"),
+    email: read("email"),
+    projectType: read("projectType"),
+    message: read("message"),
+  };
+}
+
 export async function submitContact(
   _prevState: ContactState,
   formData: FormData,
@@ -38,19 +45,19 @@ export async function submitContact(
     return {
       ok: false,
       errors: flat.fieldErrors as ContactFieldErrors,
+      values: submittedValues(formData),
     };
   }
 
   const { name, email, projectType, message } = parsed.data;
 
-  // 4. Send via Resend. Guard the client init so a missing key is handled
-  //    gracefully at runtime (and never breaks the build).
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
     return {
       ok: false,
       errors: {},
       formError: `Email isn't configured yet. Please reach me directly at ${siteConfig.email}.`,
+      values: submittedValues(formData),
     };
   }
 
@@ -78,6 +85,7 @@ export async function submitContact(
         ok: false,
         errors: {},
         formError: `Something went wrong sending your message. Please email me directly at ${siteConfig.email}.`,
+        values: submittedValues(formData),
       };
     }
 
@@ -87,6 +95,7 @@ export async function submitContact(
       ok: false,
       errors: {},
       formError: `Something went wrong sending your message. Please email me directly at ${siteConfig.email}.`,
+      values: submittedValues(formData),
     };
   }
 }
