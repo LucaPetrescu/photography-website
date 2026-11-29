@@ -1,10 +1,22 @@
 "use client";
 
-import { useActionState, useId } from "react";
+import {
+  useActionState,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 import Link from "next/link";
 import { AlertCircle, CheckCircle2 } from "lucide-react";
 import { submitContact } from "@/app/contact/actions";
-import { contactInitialState, PROJECT_TYPES } from "@/lib/validation";
+import {
+  contactInitialState,
+  contactSchema,
+  PROJECT_TYPES,
+  type ContactInput,
+} from "@/lib/validation";
 import { siteConfig } from "@/lib/siteConfig";
 import { cn } from "@/lib/cn";
 import { SubmitButton } from "@/components/contact/SubmitButton";
@@ -28,11 +40,40 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   );
 }
 
-/**
- * Contact form driven by React 19 useActionState over the submitContact Server
- * Action. Renders inline field errors (aria-live), pending state (via
- * SubmitButton), and a success panel. A mailto: fallback is always present.
- */
+type FieldName = keyof ContactInput;
+type ClientErrors = Partial<Record<FieldName, string>>;
+
+const FIELD_KEYS: Record<FieldName, true> = {
+  name: true,
+  email: true,
+  projectType: true,
+  message: true,
+};
+
+const FIELDS = Object.keys(FIELD_KEYS) as FieldName[];
+
+const MESSAGE_SETTLE_MS = 1000;
+
+function validateField(field: FieldName, value: string): string | undefined {
+  const result = contactSchema.shape[field].safeParse(value);
+  return result.success ? undefined : result.error.issues[0]?.message;
+}
+
+function readForm(form: HTMLFormElement): Record<FieldName, string> {
+  const data = new FormData(form);
+  const read = (key: FieldName) => {
+    const value = data.get(key);
+    return typeof value === "string" ? value : "";
+  };
+
+  return {
+    name: read("name"),
+    email: read("email"),
+    projectType: read("projectType"),
+    message: read("message"),
+  };
+}
+
 export function ContactForm() {
   const [state, formAction] = useActionState(
     submitContact,
@@ -51,8 +92,104 @@ export function ContactForm() {
     status: `${uid}-status`,
   };
 
-  const errors = state.ok ? {} : state.errors;
+  const [clientErrors, setClientErrors] = useState<ClientErrors>({});
+  const [touched, setTouched] = useState<Partial<Record<FieldName, boolean>>>(
+    {},
+  );
+
+  const [announcedCount, setAnnouncedCount] = useState<number | null>(null);
+
+  const messageTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearMessageTimer = () => {
+    if (messageTimer.current) {
+      clearTimeout(messageTimer.current);
+      messageTimer.current = null;
+    }
+  };
+
+  useEffect(() => clearMessageTimer, []);
+
   const formError = state.ok ? undefined : state.formError;
+  const values = state.ok ? undefined : state.values;
+  const serverErrors = state.ok ? {} : state.errors;
+
+  const fieldError = (field: FieldName): string | undefined => {
+    if (clientErrors[field]) return clientErrors[field];
+    if (touched[field]) return undefined;
+    return serverErrors[field]?.[0];
+  };
+
+  const revalidate = (field: FieldName, value: string) => {
+    setClientErrors((prev) => ({
+      ...prev,
+      [field]: validateField(field, value),
+    }));
+  };
+
+  const handleBlur = (field: FieldName, value: string) => {
+    setTouched((prev) => ({ ...prev, [field]: true }));
+    revalidate(field, value);
+  };
+
+  const handleChange = (field: FieldName, value: string) => {
+    // Only re-check after the field has been touched, so typing a first name
+    // does not flash an error before the visitor is done.
+    if (!touched[field]) return;
+    revalidate(field, value);
+  };
+
+  const handleMessageChange = (value: string) => {
+    clearMessageTimer();
+
+    if (!validateField("message", value)) {
+      setClientErrors((prev) => {
+        const next = { ...prev };
+        delete next.message;
+        return next;
+      });
+      return;
+    }
+
+    messageTimer.current = setTimeout(() => {
+      setTouched((prev) => ({ ...prev, message: true }));
+      revalidate("message", value);
+    }, MESSAGE_SETTLE_MS);
+  };
+
+  const handleMessageBlur = (value: string) => {
+    clearMessageTimer();
+    handleBlur("message", value);
+  };
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    clearMessageTimer();
+    const data = readForm(event.currentTarget);
+    const next: ClientErrors = {};
+
+    for (const field of FIELDS) {
+      next[field] = validateField(field, data[field]);
+    }
+
+    if (Object.values(next).some(Boolean)) {
+      event.preventDefault();
+      setTouched({ name: true, email: true, projectType: true, message: true });
+      setClientErrors(next);
+      setAnnouncedCount(Object.values(next).filter(Boolean).length);
+      return;
+    }
+
+    // Valid here: let the action run and clear local state, so the server's
+    // verdict (and any send error) is what the next render shows.
+    setTouched({});
+    setClientErrors({});
+    setAnnouncedCount(null);
+  };
+
+  const nameError = fieldError("name");
+  const emailError = fieldError("email");
+  const projectTypeError = fieldError("projectType");
+  const messageError = fieldError("message");
 
   if (state.ok) {
     return (
@@ -89,7 +226,12 @@ export function ContactForm() {
   }
 
   return (
-    <form action={formAction} className="grid gap-5" noValidate>
+    <form
+      action={formAction}
+      onSubmit={handleSubmit}
+      className="grid gap-5"
+      noValidate
+    >
       <div>
         <h2 className="font-display text-h2 font-normal">Send a Message</h2>
         <p className="mt-2 text-body-sm text-muted">
@@ -99,7 +241,7 @@ export function ContactForm() {
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <div className="grid gap-1.5">
+        <div className="grid content-start gap-1.5">
           <label htmlFor={ids.name} className="text-body-sm font-medium">
             Name
           </label>
@@ -109,14 +251,19 @@ export function ContactForm() {
             type="text"
             autoComplete="name"
             placeholder="Your name"
-            aria-invalid={errors.name ? "true" : undefined}
-            aria-describedby={errors.name ? ids.nameErr : undefined}
-            className={cn(inputBase, errors.name && inputError)}
+            defaultValue={values?.name ?? ""}
+            onBlur={(event) => handleBlur("name", event.currentTarget.value)}
+            onChange={(event) =>
+              handleChange("name", event.currentTarget.value)
+            }
+            aria-invalid={nameError ? "true" : undefined}
+            aria-describedby={nameError ? ids.nameErr : undefined}
+            className={cn(inputBase, nameError && inputError)}
           />
-          <FieldError id={ids.nameErr} message={errors.name?.[0]} />
+          <FieldError id={ids.nameErr} message={nameError} />
         </div>
 
-        <div className="grid gap-1.5">
+        <div className="grid content-start gap-1.5">
           <label htmlFor={ids.email} className="text-body-sm font-medium">
             Email
           </label>
@@ -126,25 +273,36 @@ export function ContactForm() {
             type="email"
             autoComplete="email"
             placeholder="you@example.com"
-            aria-invalid={errors.email ? "true" : undefined}
-            aria-describedby={errors.email ? ids.emailErr : undefined}
-            className={cn(inputBase, errors.email && inputError)}
+            defaultValue={values?.email ?? ""}
+            onBlur={(event) => handleBlur("email", event.currentTarget.value)}
+            onChange={(event) =>
+              handleChange("email", event.currentTarget.value)
+            }
+            aria-invalid={emailError ? "true" : undefined}
+            aria-describedby={emailError ? ids.emailErr : undefined}
+            className={cn(inputBase, emailError && inputError)}
           />
-          <FieldError id={ids.emailErr} message={errors.email?.[0]} />
+          <FieldError id={ids.emailErr} message={emailError} />
         </div>
       </div>
 
-      <div className="grid gap-1.5">
+      <div className="grid content-start gap-1.5">
         <label htmlFor={ids.projectType} className="text-body-sm font-medium">
           What&rsquo;s this about?
         </label>
         <select
           id={ids.projectType}
           name="projectType"
-          defaultValue=""
-          aria-invalid={errors.projectType ? "true" : undefined}
-          aria-describedby={errors.projectType ? ids.projectTypeErr : undefined}
-          className={cn(inputBase, errors.projectType && inputError)}
+          // A <select> only applies defaultValue on mount, so remount when the
+          // echoed value changes to restore the choice after a failed submit.
+          key={values?.projectType ?? ""}
+          defaultValue={values?.projectType ?? ""}
+          onChange={(event) =>
+            handleBlur("projectType", event.currentTarget.value)
+          }
+          aria-invalid={projectTypeError ? "true" : undefined}
+          aria-describedby={projectTypeError ? ids.projectTypeErr : undefined}
+          className={cn(inputBase, projectTypeError && inputError)}
         >
           <option value="" disabled>
             Select one
@@ -155,10 +313,10 @@ export function ContactForm() {
             </option>
           ))}
         </select>
-        <FieldError id={ids.projectTypeErr} message={errors.projectType?.[0]} />
+        <FieldError id={ids.projectTypeErr} message={projectTypeError} />
       </div>
 
-      <div className="grid gap-1.5">
+      <div className="grid content-start gap-1.5">
         <label htmlFor={ids.message} className="text-body-sm font-medium">
           Message
         </label>
@@ -167,15 +325,18 @@ export function ContactForm() {
           name="message"
           rows={6}
           placeholder="Tell me about the project, dates, and location."
-          aria-invalid={errors.message ? "true" : undefined}
-          aria-describedby={errors.message ? ids.messageErr : undefined}
+          defaultValue={values?.message ?? ""}
+          onBlur={(event) => handleMessageBlur(event.currentTarget.value)}
+          onChange={(event) => handleMessageChange(event.currentTarget.value)}
+          aria-invalid={messageError ? "true" : undefined}
+          aria-describedby={messageError ? ids.messageErr : undefined}
           className={cn(
             inputBase,
             "min-h-[140px] resize-y leading-[1.6]",
-            errors.message && inputError,
+            messageError && inputError,
           )}
         />
-        <FieldError id={ids.messageErr} message={errors.message?.[0]} />
+        <FieldError id={ids.messageErr} message={messageError} />
       </div>
 
       {/* Honeypot — visually hidden, off the tab order; bots tend to fill it. */}
@@ -206,12 +367,11 @@ export function ContactForm() {
         </span>
       </div>
 
-      {/* Live region: announces form-level errors and error counts to SR users. */}
       <p id={ids.status} aria-live="polite" className="sr-only">
         {formError
           ? formError
-          : Object.keys(errors).length > 0
-            ? `There ${Object.keys(errors).length === 1 ? "is 1 problem" : `are ${Object.keys(errors).length} problems`} with the form.`
+          : announcedCount !== null && announcedCount > 0
+            ? `There ${announcedCount === 1 ? "is 1 problem" : `are ${announcedCount} problems`} with the form.`
             : ""}
       </p>
 
