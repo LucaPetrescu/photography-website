@@ -17,7 +17,7 @@ const facts = [
   {
     label: "Based",
     value: "Bucharest",
-    caption: "Romania · shooting worldwide",
+    caption: "Romania",
   },
   { label: "Services", value: "3", caption: "Private, events, custom" },
 ];

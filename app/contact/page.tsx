@@ -27,7 +27,7 @@ const contactMethods = [
   {
     icon: MapPin,
     label: "Location",
-    value: `${siteConfig.location} · shooting worldwide`,
+    value: `${siteConfig.location}`,
     href: undefined,
   },
 ];

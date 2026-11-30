@@ -284,7 +284,7 @@ A 3-column masonry-style grid (2 columns on tablet, 1 on mobile). Images maintai
 
 ### Contact Page
 
-Split layout: contact form on the left, contact information on the right. The form includes name, email, project type dropdown, and message textarea. Contact info shows email, phone, and location with simple icons.
+Split layout: contact form on the left, contact information on the right. The form includes first name, last name, email, phone, project type dropdown, and message textarea. Contact info shows email, phone, and location with simple icons.
 
 ### Gear Page ("The Kit")
 
@@ -571,3 +571,85 @@ The following screenshots from hobby-photographer-template.lovable.app inform th
 8. **Contact Page:** Split layout, form left, contact info right
 
 These screenshots are stored in the project's Design Files for reference.
+
+## Client Communication Templates
+
+Two message templates extend the system beyond the site: one that goes out to a client confirming their message arrived, and one used internally to record a message as it comes in. Both are built entirely from the tokens above — no new colours, no new typefaces — and ship as standalone HTML files so they can be edited, pasted into an email client, or printed without the site.
+
+### Confirmation Email — `client-receipt-email.html`
+
+A single-message email sent within minutes of a client's enquiry. Its whole job is to prove the message arrived intact and to say when an answer is coming. It makes one promise only: contact within 2–3 days.
+
+**Anatomy:**
+
+| Zone | Content | Styling |
+|------|---------|---------|
+| Wordmark | `LUCA PETRESCU PHOTOGRAPHY` | 10px, 500, letterspacing 0.24em, uppercase, `#8a8a8a` |
+| Heading | "Got your message." | Space Grotesk 400, 30px, `-0.02em`, `#0a0a0a` |
+| Summary | Event type, one line | Label 10px / 0.16em uppercase `#8a8a8a`; value Inter 15px / 1.75 |
+| Quoted message | Their message, verbatim | 2px left rule `#e0e0e0`, 16px inset, Inter 14px / 1.75, `#555555` |
+| Next | "I will get in contact with you within 2–3 days." | Inter 15px / 1.75, `#111111` |
+| Signature | Luca, studio line, phone, email | 1px top rule, Space Grotesk 16px name, 12px details in `#777777` |
+
+**Copy structure:**
+
+```
+Got your message.
+
+SUMMARY
+[event type — portrait, couple, family, wedding, corporate, other]
+
+YOUR MESSAGE, AS IT ARRIVED
+[the client's message, quoted verbatim]
+
+NEXT
+I will get in contact with you within 2–3 days.
+```
+
+**Implementation notes:**
+
+- 600px table layout with inline styles, so it survives Gmail, Outlook, and Apple Mail
+- 44px inner padding; body text 15px with 1.75 line height
+- Bracketed placeholders are marked with a 1px dashed bottom border — a visible signal of what still needs filling in, never left in the sent message
+- Two variants ship in the same file: **light** (default for email) and **dark** (`#141414` ground, `#f0f0f0` text, `#333333` quote rule, `#6a6a6a` placeholder rules)
+- Space Grotesk will not load inside most email clients; it falls back to Helvetica. The layout is built to hold at that fallback, so the typeface is the only thing that changes
+
+### Incoming Message Card — `client-intake-card.html`
+
+The internal counterpart: one screen for recording a message the moment it lands, before replying. Five fields, nothing else.
+
+**Fields:**
+
+| Field | Placeholder | Purpose |
+|-------|-------------|---------|
+| From | `[name, last name]` | Who wrote |
+| Email | `[where it came from]` | Which address or channel it arrived on |
+| Phone | `[phone number]` | Where to call back |
+| Event type | `[portrait / couple / family / wedding / corporate / other]` | What the enquiry is for |
+| The message that they wrote | Five ruled lines | Their words, kept intact |
+
+**Styling:**
+
+- Near-black card (`#101010`) on the void (`#0a0a0a`), 1px `#262626` border
+- Section heading "Message received" at display scale (`clamp(34px, 6vw, 52px)`), weight 300, `-0.03em`
+- Field labels: 10px, 500, 0.16em, uppercase, `#8a8a8a`
+- Ruled lines: 1px `#2e2e2e`, 36px minimum height — written by hand, not typed
+- Footer: studio location and contact details in 11px mono
+- Print styles invert to black on white at A4 with 16mm margins; the card breaks cleanly onto one page
+
+### Template Rules
+
+**Do:**
+
+- **Do** keep both templates monochrome. Every value comes from the tokens above.
+- **Do** restate the client's own words in the confirmation email. Quoting them back is the proof of receipt.
+- **Do** mark every placeholder with a dashed underline so nothing ships half-filled.
+- **Do** keep the card to its five fields. It is a record of the message, not a project brief.
+
+**Don't:**
+
+- **Don't** add prices, availability, or dates to the confirmation email. The only commitment it makes is contact within 2–3 days.
+- **Don't** paraphrase the client's message in the quote block — trim it if long, but keep their wording.
+- **Don't** add urgency ratings, reply-by dates, or next-action fields to the intake card.
+- **Don't** replace the ruled lines with form inputs styled like a CRM. The card is written by hand next to the desk.
+- **Don't** introduce card shadows, rounded corners beyond 4px, or coloured accents into either template.
