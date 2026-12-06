@@ -250,6 +250,22 @@ Fixed position, full-width, 64px tall. Logo (uppercase wordmark) left-aligned, n
 
 Full-viewport height (100vh), vertically centered content. The photographer's name in Display type, a subtitle/tagline below in caption style, and a scroll indicator at the bottom. Background is either a full-bleed photograph with dark overlay or the void-black canvas.
 
+### Hero CTAs (Overview)
+
+Two glass pill actions sit under the tagline in the home hero, centered:
+
+```
+[ Go to Gallery  → ]   [ Explore Services  → ]
+```
+
+- **Routes:** "Go to Gallery" → `/gallery`; "Explore Services" → `/services`.
+- **Shared shell:** 52px tall, fully rounded pill, `padding: 0 24px`, 12px gap, Inter 500 at 0.8125rem. Transparent glass, no solid fill at rest: `background: color-mix(in oklab, var(--bg) 24%, transparent)`, `border: 1px solid color-mix(in oklab, var(--text) 16%, transparent)`, `backdrop-filter: blur(16px) saturate(130%)`.
+- **Go to Gallery (lead action):** trailing 34px circular arrow badge with a hairline border (`color-mix(in oklab, var(--text) 35%, transparent)`). On hover the pill fills solid ink (`#0a0a0a`), the label turns white, and the badge inverts to white with a black arrow, rotating from → to ↗.
+- **Explore Services (secondary):** trailing 15px arrow. On hover a `--text` fill sweeps left→right, the label inverts to `--bg`, and the arrow slides 3px right.
+- **States:** `:focus-visible` uses the global focus token; active nudges down 1px. Both controls meet the 44px touch target.
+- **Mobile:** the pair stacks full width (max 320px) with `justify-content: space-between` — label left, arrow or badge right.
+- **Motion:** respects `prefers-reduced-motion`; hover contrast never drops (the fill inverts both foreground and background together).
+
 ### Centered Text Block (Homepage)
 
 Between hero and featured projects, a centered text section introduces the photographer's work. Headline-size title ("About My Work"), body copy below (max-width 680px, centered), and an arrow link at the bottom ("Learn More About Me →"). No background change — sits on the void.
