@@ -1,5 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 import { ChevronDown } from "lucide-react";
+import { HeroActions } from "./HeroActions";
 
 type HeroProps = {
   image: StaticImageData;
@@ -42,6 +43,7 @@ export function Hero({ image, imageAlt, eyebrow, headline, lead }: HeroProps) {
           {headline}
         </h1>
         <p className="mt-6 text-[0.875rem] text-muted">{lead}</p>
+        <HeroActions />
       </div>
 
       <ChevronDown
