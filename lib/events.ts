@@ -28,8 +28,8 @@ const MONTHS = [
 const EVENT_ORDER = [
   "ITP Flow",
   "Vlad & Ilinca",
-  "Digital Series @ April",
-  "Digital Series @ November",
+  "Digital Series April",
+  "Digital Series November",
 ] as const;
 
 export type EventCollection = {
@@ -63,11 +63,6 @@ function listEventFolders(): string[] {
   });
 }
 
-function yearFromName(name: string): number | null {
-  const match = name.match(/\b((?:19|20)\d{2})\b/);
-  return match ? Number(match[1]) : null;
-}
-
 function idFromName(name: string): string {
   return (
     name
@@ -78,8 +73,10 @@ function idFromName(name: string): string {
   );
 }
 
-/** Month index (0–11) of the earliest EXIF capture date in the folder. */
-function earliestMonthIndex(eventName: string): number | null {
+/** Earliest EXIF capture date in the folder — the source of month and year. */
+function earliestCapture(
+  eventName: string,
+): { year: number; monthIndex: number } | null {
   const folder = `${EVENT_FOLDER_PREFIX}/${eventName}`;
   let files: string[];
   try {
@@ -96,7 +93,9 @@ function earliestMonthIndex(eventName: string): number | null {
     if (date && (!earliest || date < earliest)) earliest = date;
   }
 
-  return earliest ? earliest.getMonth() : null;
+  return earliest
+    ? { year: earliest.getFullYear(), monthIndex: earliest.getMonth() }
+    : null;
 }
 
 function dateLabel(year: number | null, monthIndex: number | null): string {
@@ -112,8 +111,9 @@ export async function listEvents(): Promise<EventCollection[]> {
 
   return Promise.all(
     folders.map(async (name) => {
-      const year = yearFromName(name);
-      const monthIndex = earliestMonthIndex(name);
+      const capture = earliestCapture(name);
+      const year = capture?.year ?? null;
+      const monthIndex = capture?.monthIndex ?? null;
       const photos = await listPhotos(`${EVENT_FOLDER_PREFIX}/${name}`);
 
       return {

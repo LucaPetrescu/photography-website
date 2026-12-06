@@ -38,7 +38,14 @@ export function listImageFiles(folder: string): string[] {
 }
 
 function toPhoto(folder: string, file: string, photoId: number): Photo {
-  const url = `/assets/${folder}/${file}`;
+  // Encode each path segment. Folder names may contain spaces or "&", and
+  // next/image single-encodes `src` again for the optimizer — leaving "&"
+  // literal makes the optimizer reject the request.
+  const encodedFolder = folder
+    .split("/")
+    .map((segment) => encodeURIComponent(segment))
+    .join("/");
+  const url = `/assets/${encodedFolder}/${encodeURIComponent(file)}`;
 
   try {
     const info = probe.sync(
