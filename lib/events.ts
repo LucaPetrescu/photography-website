@@ -26,10 +26,10 @@ const MONTHS = [
  * alphabetically, so adding an event folder never breaks the page.
  */
 const EVENT_ORDER = [
-  "ITP Flow 2025",
-  "Vlad & Ilinca 2026",
-  "Digital Series April 2026",
-  "Digital Series November 2026",
+  "ITP Flow",
+  "Vlad & Ilinca",
+  "Digital Series @ April",
+  "Digital Series @ November",
 ] as const;
 
 export type EventCollection = {
