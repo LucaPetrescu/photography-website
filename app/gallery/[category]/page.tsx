@@ -10,7 +10,10 @@ type Props = {
 };
 
 export function generateStaticParams() {
-  return listFolders().map((folder) => ({ category: folder }));
+  // Events has its own page at /gallery/events (folder-per-event archive).
+  return listFolders()
+    .filter((folder) => folder !== "events")
+    .map((folder) => ({ category: folder }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

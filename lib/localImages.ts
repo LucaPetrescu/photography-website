@@ -30,7 +30,7 @@ export function listFolders(): string[] {
     .sort();
 }
 
-function listImageFiles(folder: string): string[] {
+export function listImageFiles(folder: string): string[] {
   return fs
     .readdirSync(path.join(ASSETS_ROOT, folder))
     .filter((file) => IMAGE_EXTENSION_PATTERN.test(file))
