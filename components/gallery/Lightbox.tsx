@@ -10,6 +10,8 @@ import { folderToLabel } from "@/lib/folderLabel";
 type LightboxProps = {
   photos: Photo[];
   index: number | null;
+  /** Album/event name; falls back to the photo's folder label. */
+  label?: string;
   onClose: () => void;
   onNavigate: (next: number) => void;
 };
@@ -17,12 +19,17 @@ type LightboxProps = {
 export function Lightbox({
   photos,
   index,
+  label,
   onClose,
   onNavigate,
 }: LightboxProps) {
   const open = index !== null;
   const photo = index !== null ? photos[index] : null;
   const seriesLabel = photo ? folderToLabel(photo.folder) : "";
+  const albumLabel = label ?? seriesLabel;
+  const photoAlt = label
+    ? `Photograph from ${label}`
+    : `Photograph from the ${seriesLabel} series`;
 
   const goPrev = useCallback(() => {
     if (index === null) return;
@@ -70,9 +77,7 @@ export function Lightbox({
         >
           {photo && index !== null ? (
             <>
-              <Dialog.Title className="sr-only">
-                Photograph from the {seriesLabel} series
-              </Dialog.Title>
+              <Dialog.Title className="sr-only">{photoAlt}</Dialog.Title>
               <Dialog.Description className="sr-only">
                 Full-size photograph, {index + 1} of {photos.length}
               </Dialog.Description>
@@ -112,7 +117,7 @@ export function Lightbox({
               <figure className="flex max-w-[92vw] flex-col items-center gap-4">
                 <Image
                   src={photo.url}
-                  alt={`Photograph from the ${seriesLabel} series`}
+                  alt={photoAlt}
                   width={photo.width}
                   height={photo.height}
                   sizes="92vw"
@@ -121,13 +126,21 @@ export function Lightbox({
                 />
               </figure>
 
-              <span
+              <div
                 aria-hidden="true"
-                className="fixed bottom-5 left-1/2 -translate-x-1/2 font-mono text-mono text-white/70"
+                className="pointer-events-none fixed bottom-5 left-1/2 flex max-w-[92vw] -translate-x-1/2 items-center gap-3"
               >
-                {String(index + 1).padStart(2, "0")} /{" "}
-                {String(photos.length).padStart(2, "0")}
-              </span>
+                {albumLabel ? (
+                  <span className="truncate font-mono text-mono uppercase tracking-[0.12em] text-white/60">
+                    {albumLabel}
+                  </span>
+                ) : null}
+                <span className="h-3 w-px flex-none bg-white/25" />
+                <span className="flex-none font-mono text-mono text-white/70">
+                  {String(index + 1).padStart(2, "0")} /{" "}
+                  {String(photos.length).padStart(2, "0")}
+                </span>
+              </div>
             </>
           ) : null}
         </Dialog.Content>

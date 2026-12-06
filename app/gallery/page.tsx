@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { listFolders, listPhotos, folderToLabel } from "@/lib/localImages";
+import { listGallerySeries } from "@/lib/gallery";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -12,19 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default async function GalleryPage() {
-  const folders = listFolders();
-  const photosByFolder = await Promise.all(
-    folders.map((folder) => listPhotos(folder)),
-  );
-
-  const series = folders
-    .map((folder, i) => ({
-      slug: folder,
-      label: folderToLabel(folder),
-      cover: photosByFolder[i][0],
-      count: photosByFolder[i].length,
-    }))
-    .filter((s) => s.cover);
+  const series = await listGallerySeries();
 
   return (
     <main id="main" className="pt-16">

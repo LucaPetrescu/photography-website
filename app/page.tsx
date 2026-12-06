@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { listFolders, listPhotos, folderToLabel } from "@/lib/localImages";
+import { listGallerySeries } from "@/lib/gallery";
 import { Container } from "@/components/ui/Container";
 import { Hero } from "@/components/layout/Hero";
 import { Reveal } from "@/components/ui/Reveal";
@@ -18,19 +18,7 @@ export const metadata: Metadata = {
 };
 
 export default async function OverviewPage() {
-  const folders = listFolders();
-  const photosByFolder = await Promise.all(
-    folders.map((folder) => listPhotos(folder)),
-  );
-
-  const projects = folders
-    .map((folder, i) => ({
-      slug: folder,
-      label: folderToLabel(folder),
-      cover: photosByFolder[i][0],
-      count: photosByFolder[i].length,
-    }))
-    .filter((p) => p.cover);
+  const projects = await listGallerySeries();
 
   return (
     <main id="main">

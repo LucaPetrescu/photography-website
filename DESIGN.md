@@ -272,6 +272,39 @@ A 2-column grid of full-bleed project thumbnails. Images span edge-to-edge with 
 
 A 3-column masonry-style grid (2 columns on tablet, 1 on mobile). Images maintain their natural aspect ratio. Minimal gap (8–12px) between items. On hover: subtle scale-up (1.02) and the same gradient + title overlay.
 
+### Events Page (`/gallery/events`)
+
+Events are an archive inside the gallery: each event is a named folder, and the page gives every event its own dedicated section, titled by **name and date**.
+
+**Data model:**
+- Source: one folder per event under `public/assets/events/<event-slug>/` (e.g. `ITP Flow 2025/`).
+- `name`: the event name exactly as the folder provides it. Never strip month words that the folder carries (e.g. "Digital Series November").
+- `year`: from the folder name.
+- `month` (optional): from the earliest photo EXIF capture date. Show it next to the year when known; never guess a month.
+- `photos`: every image in the folder, with intrinsic width/height.
+- Order is curated, not alphabetical. Current order: ITP Flow → Vlad & Ilinca → Digital Series June April → Digital Series November.
+
+**Page structure:**
+1. **Hero** — eyebrow "Gallery · Events", H1 "Events.", one lead sentence ("Every event, filed under its name and the year it happened…"). No counter/stat block (no "04 events · 21 photographs · 2025–2026").
+2. **Event index** — hairline-separated rows above the sections, each: `01` mono numeral, event name, dotted leader, date, arrow. Rows anchor-link to their section. Column labels: "Index" / "Name / Date".
+3. **Event sections** — one per event, separated by generous vertical space:
+   - Top hairline rule aligned to the content container.
+   - Left: oversized index numeral (`01`, `02`, …) in `--index-number`, Space Grotesk 300, `clamp(2.5rem, 6vw, 4rem)`.
+   - Title: `{Event Name} @ {MMM YYYY}`. The `@` is `--text-subtle`. The date renders as a mono pill: uppercase, letter-spacing 0.14em, ~0.8125rem, 1px `--border-subtle` border, full radius, `--text-muted`.
+   - Right: photograph count in mono/muted ("3 photographs").
+4. **Photo wall** — full-bleed masonry under each section title: 2 columns on mobile, 3 on `md+`; 10–12px gaps; natural aspect ratios (no cropping); images sit directly on the void. Hover: subtle 1.02 scale. Click opens the lightbox.
+5. **Lightbox** — dark overlay, event label + counter (`01 / 03`), prev/next controls, close, arrow-key/Escape support. Accessible focus handling.
+6. **Closing CTA** then the standard footer.
+
+**Date rules:**
+- The folder-derived event name is always kept verbatim, month words included.
+- The date shown beside the year uses the month from EXIF when available (`ITP Flow @ MAY 2025`, `Vlad & Ilinca @ OCT 2026`), otherwise just the year.
+- The month stays alongside the year even when the event name already contains a month; the name is not shortened.
+
+**Named rules:**
+- **The Verbatim Name Rule.** Event names are folder names. Dates are metadata. Never move a month out of the name to make a date.
+- **The No-Invented-Month Rule.** A month appears only when metadata (EXIF) provides it.
+
 ### About Page
 
 **Hero area:** Full-width section with centered Headline-size title ("About") and eyebrow subtitle ("Photographer & Visual Storyteller"). Generous vertical padding (120px+).
