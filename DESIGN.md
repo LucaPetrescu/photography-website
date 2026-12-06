@@ -277,12 +277,11 @@ A 3-column masonry-style grid (2 columns on tablet, 1 on mobile). Images maintai
 Events are an archive inside the gallery: each event is a named folder, and the page gives every event its own dedicated section, titled by **name and date**.
 
 **Data model:**
-- Source: one folder per event under `public/assets/events/<event-slug>/` (e.g. `ITP Flow 2025/`).
+- Source: one folder per event under `public/assets/events/<event-slug>/` (e.g. `ITP Flow/`).
 - `name`: the event name exactly as the folder provides it. Never strip month words that the folder carries (e.g. "Digital Series November").
-- `year`: from the folder name.
-- `month` (optional): from the earliest photo EXIF capture date. Show it next to the year when known; never guess a month.
+- `year` and `month` (optional): from the earliest photo EXIF capture date. Show them together when known; never guess either.
 - `photos`: every image in the folder, with intrinsic width/height.
-- Order is curated, not alphabetical. Current order: ITP Flow → Vlad & Ilinca → Digital Series June April → Digital Series November.
+- Order is curated, not alphabetical. Current order: ITP Flow → Vlad & Ilinca → Digital Series April → Digital Series November.
 
 **Page structure:**
 1. **Hero** — eyebrow "Gallery · Events", H1 "Events.", one lead sentence ("Every event, filed under its name and the year it happened…"). No counter/stat block (no "04 events · 21 photographs · 2025–2026").
@@ -297,8 +296,9 @@ Events are an archive inside the gallery: each event is a named folder, and the 
 6. **Closing CTA** then the standard footer.
 
 **Date rules:**
-- The folder-derived event name is always kept verbatim, month words included.
-- The date shown beside the year uses the month from EXIF when available (`ITP Flow @ MAY 2025`, `Vlad & Ilinca @ OCT 2026`), otherwise just the year.
+- The folder-derived event name is always kept verbatim, month words included. Index rows show that name in the "Name / Date" column.
+- Both the month and the year come from the earliest EXIF capture date (`ITP Flow @ MAY 2025`, `Vlad & Ilinca @ OCT 2026`). Never invent either.
+- Section titles read `{Folder Name} @ {MMM YYYY}`; the `@` and date are metadata, not part of the name.
 - The month stays alongside the year even when the event name already contains a month; the name is not shortened.
 
 **Named rules:**
