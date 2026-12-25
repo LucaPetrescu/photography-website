@@ -1,14 +1,24 @@
 "use client";
 
 import { useState } from "react";
+import { useMessages } from "next-intl";
 
 type Annotation = {
   id: string;
   num: number;
   x: number;
   y: number;
+};
+
+type AnnotationCopy = {
   label: string;
   description: string;
+};
+
+type AnnotationText = {
+  subtitle: string;
+  imageAlt: string;
+  items: Record<string, AnnotationCopy>;
 };
 
 const ANNOTATIONS: Annotation[] = [
@@ -17,44 +27,37 @@ const ANNOTATIONS: Annotation[] = [
     num: 1,
     x: 50,
     y: 35,
-    label: "Magnesium alloy body",
-    description: "Weather- and dust-sealed, 840 g with battery",
   },
   {
     id: "mount",
     num: 2,
     x: 55,
     y: 57,
-    label: "Nikon F-mount",
-    description: "58 mm bayonet — fits all Nikon F lenses since 1959",
   },
   {
     id: "grip",
     num: 3,
     x: 30,
     y: 65,
-    label: "Rubberised grip",
-    description: "Deep contoured grip for one-hand control",
   },
   {
     id: "af-lamp",
     num: 4,
     x: 40,
     y: 40,
-    label: "AF-assist lamp",
-    description: "Fires in low-light to aid phase-detect autofocus",
   },
   {
     id: "strap",
     num: 5,
     x: 20,
     y: 50,
-    label: "Strap lug",
-    description: "Triangular attachment point for camera straps",
   },
 ];
 
 export function CameraAnnotationCard() {
+  const annotation = useMessages().gearPage.annotation as AnnotationText;
+  const copyFor = (id: string): AnnotationCopy =>
+    annotation.items[id] ?? { label: id, description: "" };
   const [hovered, setHovered] = useState<string | null>(null);
 
   return (
@@ -62,7 +65,7 @@ export function CameraAnnotationCard() {
       <div className="mb-6 flex items-baseline gap-4">
         <h2 className="font-display text-h2 font-normal">Nikon D750</h2>
         <span className="font-mono text-mono text-muted">
-          Full-frame DSLR · 2014
+          {annotation.subtitle}
         </span>
       </div>
 
@@ -74,7 +77,7 @@ export function CameraAnnotationCard() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/NikonD750.png"
-            alt="Nikon D750 camera, front view"
+            alt={annotation.imageAlt}
             className="block w-full"
             draggable={false}
           />
@@ -152,7 +155,7 @@ export function CameraAnnotationCard() {
                         lineHeight: 1.3,
                       }}
                     >
-                      {ann.label}
+                      {copyFor(ann.id).label}
                     </p>
                     <p
                       style={{
@@ -163,7 +166,7 @@ export function CameraAnnotationCard() {
                         marginTop: 4,
                       }}
                     >
-                      {ann.description}
+                      {copyFor(ann.id).description}
                     </p>
                   </div>
                 </div>
@@ -204,7 +207,7 @@ export function CameraAnnotationCard() {
                   lineHeight: 1.4,
                 }}
               >
-                {ann.label}
+                {copyFor(ann.id).label}
               </dt>
               <dd
                 style={{
@@ -215,7 +218,7 @@ export function CameraAnnotationCard() {
                   marginTop: 2,
                 }}
               >
-                {ann.description}
+                {copyFor(ann.id).description}
               </dd>
             </div>
           </div>

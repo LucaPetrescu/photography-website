@@ -98,6 +98,20 @@ components:
     padding: "12px 24px"
   button-ghost-hover:
     borderColor: "var(--text)"
+  language-toggle:
+    backgroundColor: "color-mix(in oklab, var(--bg) 42%, transparent)"
+    textColor: "var(--text-muted)"
+    border: "1px solid color-mix(in oklab, var(--text) 18%, transparent)"
+    typography: "{typography.label}"
+    rounded: "{rounded.full}"
+    height: "30px"
+    padding: "3px"
+  language-toggle-active:
+    backgroundColor: "var(--text)"
+    textColor: "var(--bg)"
+    rounded: "{rounded.full}"
+    height: "22px"
+    width: "36px"
   link-arrow:
     textColor: "var(--text)"
     typography: "{typography.body}"
@@ -240,10 +254,11 @@ Fixed position, full-width, 64px tall. Logo (uppercase wordmark) left-aligned, n
 - **Nav links:** uppercase label style (0.75rem, tracking 0.15em), `--text-muted` default, `--text` on hover/active
 - **Active indicator:** `--text` color only — no underline, no background pill
 - **Scroll behavior:** background fades to `--surface` with subtle `--border` bottom
-- **Theme toggle:** sun icon (☀) in dark mode, moon icon (🌙) in light mode. Positioned after nav links.
+- **Language switch:** compact EN / RO segmented pill, positioned after nav links and before the theme toggle (see Components → Language Switch)
+- **Theme toggle:** sun icon (☀) in dark mode, moon icon (🌙) in light mode. Positioned after the language switch.
 
 ```
-[ LUCA PETRESCU ]                    [ Home  Portfolio  About  Contact  ☀ ]
+[ LUCA PETRESCU ]                    [ Overview  What I Do  About Me  Gear I Use  Contact  ( EN / RO )  ☀ ]
 ```
 
 ### Hero
@@ -485,8 +500,56 @@ Smooth scroll between sections. Optional: fade transition between pages if using
 
 ### Navigation
 
-- **Desktop:** fixed header with transparent background (→ surface-dark on scroll). Links in label style, muted gray by default, pure white on hover/active. Current page indicated by white color, no underline.
-- **Mobile:** hamburger icon opens a full-height drawer from the right. Links stack vertically in large type.
+- **Desktop:** fixed header with transparent background (→ surface-dark on scroll). Links in label style, muted gray by default, pure white on hover/active. Current page indicated by white color, no underline. The right end carries the EN / RO language switch, then the sun/moon theme toggle.
+- **Mobile:** hamburger icon opens a full-height drawer from the right. The drawer opens with a utility row (language label + EN / RO switch + theme toggle), then links stacked vertically in large type, and a primary Contact CTA pinned below.
+
+### Language Switch (EN / RO)
+
+A compact, two-state segmented pill that sits between the navigation links and the theme toggle. It borrows the glass language of the hero pills, but at label scale so the header stays quiet. It flips the same page between the English and Romanian versions without leaving the picture, preserving the current path and locale cookie through next-intl (`/` ↔ `/ro`).
+
+```
+┌──────────────────────┐
+│  ███████  │    RO    │   ← active thumb (EN)
+└──────────────────────┘
+       EN
+```
+
+**Anatomy:**
+
+- **Shell:** 30px tall, 3px padding, full radius (`9999px`). Glass surface: `color-mix(in oklab, var(--bg) 42%, transparent)`, 1px border `color-mix(in oklab, var(--text) 18%, transparent)`, `backdrop-filter: blur(16px) saturate(130%)`. No resting shadow.
+- **Options:** `EN` and `RO`, each 36×22px, Inter 500, 0.75rem, uppercase, tracking 0.14em. Inactive: `--text-muted`; hover: `--text`.
+- **Active thumb:** glossy full-radius bubble filled with `--text`; the active label flips to `--bg`, giving automatic contrast in both themes. A soft top highlight and inner bottom shade give it volume without any colour. The bubble slides horizontally between options rather than cross-fading.
+- **Bubble trails:** three smaller ghost bubbles sit centered underneath the thumb (62%, 40%, 24% of its height). At rest they are fully hidden inside the main bubble. When the switch flips, each starts slightly later and travels slower, so a chain of fading copies peels out behind the moving bubble and is absorbed as the thumb settles.
+- **Desktop placement:** after nav links, before the theme toggle. The shell width is fixed (80px) so switching never causes layout shift.
+- **Mobile placement:** in the drawer's utility row, with a localized `Language` / `Limbă` label on the left and the switch + theme toggle on the right. Use the 44px-tall touch variant (46×34px options).
+- **Motion:** thumb glides 340ms `cubic-bezier(0.22, 1, 0.36, 1)`; trailing bubbles take 440ms, 540ms and 640ms with 10ms, 24ms and 44ms delays on `cubic-bezier(0.16, 1, 0.3, 1)`. No scale or bounce on the shell or thumb. The incoming active label eases from `--text` to `--bg` over 160ms, starting 160ms into the glide as the thumb arrives beneath it; the outgoing label relaxes to `--text-muted` in 160ms. Pressing does not move the shell. Under `prefers-reduced-motion`, trails disappear and the slide and color changes are instant.
+- **Accessibility:** `role="group"` with localized `aria-label` (`Language` / `Limbă`); each option is a `button` with `aria-pressed`; visible `--focus` ring at 1.5px / 2px offset; touch target meets 44px in the mobile drawer. Switching updates `document.documentElement.lang` and announces the resulting page language.
+- **Copy:** the option labels stay `EN` / `RO` in both locales; the accessible group name is localized. Each option carries its matching `lang` attribute (`en` / `ro`).
+
+**States:**
+
+| State | Thumb | Labels |
+|-------|-------|--------|
+| Default (EN active) | left, `--text` fill | EN `--bg`, RO `--text-muted` |
+| Switched (RO active) | translated right | RO `--bg`, EN `--text-muted` |
+| Hover on inactive | unchanged | lifts to `--text` |
+| Focus-visible | unchanged | 1.5px `--focus` ring, 2px offset |
+| Press | unchanged | no scale or bounce |
+
+```
+dark theme:   active thumb #ffffff / label #0a0a0a   inactive label #888888
+light theme:  active thumb #0a0a0a / label #ffffff   inactive label #666666
+```
+
+**Named Rules:**
+
+**The Quiet Header Rule.** The switch earns its place through contrast and a small sliding thumb, not colour or chrome. No accent colour, no glow, no extra border.
+
+**The Same-Page Rule.** Switching language never sends the visitor to the homepage. It preserves the current path and swaps the locale (`/ro` prefix for Romanian, no prefix for English) while keeping the page in view.
+
+**The Glass Hairline Rule.** The shell uses the same glass recipe as the hero pills: 42% `--bg` fill, 18% `--text` border, 16px blur. The thumb is always solid `--text`; never mid-gray.
+
+**The Label-Scale Rule.** The header switch stays at label size (12px). It must not grow into a primary button or compete with the wordmark. On touch it grows only its hit area, not its type scale.
 
 ### Buttons
 
@@ -594,6 +657,7 @@ Both maintain the same visual weight — visible but recessive.
 - **Do** maintain the void-black background throughout. No light sections.
 - **Do** use the arrow link pattern ("View All Projects →") for secondary navigation.
 - **Do** use the oversized faint index-number motif for any sequential list of offerings (services, gear, future project lists).
+- **Do** keep the language switch as the quiet EN / RO glass pill between the nav links and the theme toggle — active thumb solid `--text`, no extra accents.
 - **Do** give every interactive control a felt, tactile response — hover darken, press translate, visible focus ring.
 
 ### Don't:
@@ -604,6 +668,7 @@ Both maintain the same visual weight — visible but recessive.
 - **Don't** introduce colored accents. This is a pure monochrome system — white, gray, black.
 - **Don't** add shadows to resting elements. Shadow means floating.
 - **Don't** use card backgrounds or elevated surfaces for project thumbnails. Images sit directly on the void.
+- **Don't** turn the language switch into a dropdown, flag row, or full country names. Both options (EN / RO) stay visible in the header.
 - **Don't** crowd sections. If it feels tight, add more space.
 
 ## Reference Screenshots

@@ -4,8 +4,9 @@ import { useCallback, useEffect } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
+import { useMessages, useTranslations } from "next-intl";
 import type { Photo } from "@/lib/localImages";
-import { folderToLabel } from "@/lib/folderLabel";
+import { categoryLabelFromMap } from "@/lib/folderLabel";
 
 type LightboxProps = {
   photos: Photo[];
@@ -23,13 +24,17 @@ export function Lightbox({
   onClose,
   onNavigate,
 }: LightboxProps) {
+  const t = useTranslations("lightbox");
+  const categoryLabels = useMessages().gallery.categories;
   const open = index !== null;
   const photo = index !== null ? photos[index] : null;
-  const seriesLabel = photo ? folderToLabel(photo.folder) : "";
+  const seriesLabel = photo
+    ? categoryLabelFromMap(photo.folder, categoryLabels)
+    : "";
   const albumLabel = label ?? seriesLabel;
   const photoAlt = label
-    ? `Photograph from ${label}`
-    : `Photograph from the ${seriesLabel} series`;
+    ? t("photoAltAlbum", { label })
+    : t("photoAltSeries", { series: seriesLabel });
 
   const goPrev = useCallback(() => {
     if (index === null) return;
@@ -66,8 +71,8 @@ export function Lightbox({
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-[2px] data-[state=open]:animate-[fadeIn_var(--dur-slow)_var(--ease-out)]" />
         <Dialog.Content
-          aria-label="Image viewer"
-          aria-roledescription="image viewer"
+          aria-label={t("viewerLabel")}
+          aria-roledescription={t("viewerRoleDescription")}
           className="fixed inset-0 z-[110] flex items-center justify-center p-4 focus:outline-none"
           onOpenAutoFocus={(e) => {
             e.preventDefault();
@@ -79,11 +84,14 @@ export function Lightbox({
             <>
               <Dialog.Title className="sr-only">{photoAlt}</Dialog.Title>
               <Dialog.Description className="sr-only">
-                Full-size photograph, {index + 1} of {photos.length}
+                {t("viewerDescription", {
+                  current: index + 1,
+                  total: photos.length,
+                })}
               </Dialog.Description>
 
               <Dialog.Close
-                aria-label="Close viewer"
+                aria-label={t("close")}
                 className="fixed right-4 top-4 inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-black/45 text-white transition-colors hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <X size={22} strokeWidth={2} aria-hidden="true" />
@@ -94,7 +102,7 @@ export function Lightbox({
                   <button
                     type="button"
                     onClick={goPrev}
-                    aria-label="Previous image"
+                    aria-label={t("previous")}
                     className="fixed left-4 top-1/2 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/45 text-white transition-colors hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:left-8"
                   >
                     <ChevronLeft size={24} strokeWidth={2} aria-hidden="true" />
@@ -102,7 +110,7 @@ export function Lightbox({
                   <button
                     type="button"
                     onClick={goNext}
-                    aria-label="Next image"
+                    aria-label={t("next")}
                     className="fixed right-4 top-1/2 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/45 text-white transition-colors hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:right-8"
                   >
                     <ChevronRight

@@ -3,63 +3,61 @@ import tamron2470 from "@/public/images/Tamron24-70.png";
 import tamron70200 from "@/public/images/Tamron70-200.png";
 import nikkor50 from "@/public/images/Nikkor50.png";
 
-export type GearItem = {
-  name: string;
-  category: string;
-  description?: string;
-  image: StaticImageData;
-  specs?: { label: string; value: string }[];
-};
+export type GearId = "tamron-24-70" | "tamron-70-200" | "nikkor-50";
+export type GearCategoryKey = "lenses";
+export type GearSpecKey = "focal" | "aperture";
 
 /**
  * Confirmed kit. Each item has a required image and NO outbound link (no
- * affiliate links). To add an item: add an entry here and a matching image in
- * `public/images/`.
+ * affiliate links). Names, descriptions, categories and spec labels live in
+ * the translation catalogs under `gearPage`. To add an item: add an entry
+ * here, its copy to both catalogs, and a matching image in `public/images/`.
  */
+export type GearItem = {
+  id: GearId;
+  category: GearCategoryKey;
+  image: StaticImageData;
+  specs: { labelKey: GearSpecKey; value: string }[];
+};
+
 export const gearItems: GearItem[] = [
   {
-    name: "Tamron 24-70mm f/2.8",
-    category: "Lenses",
-    description:
-      "My most-used lens by far. Wide enough for big landscapes, long enough for tighter compositions — the one that stays mounted most days.",
+    id: "tamron-24-70",
+    category: "lenses",
     image: tamron2470,
     specs: [
-      { label: "Focal", value: "24-70mm" },
-      { label: "Aperture", value: "f/2.8" },
+      { labelKey: "focal", value: "24-70mm" },
+      { labelKey: "aperture", value: "f/2.8" },
     ],
   },
   {
-    name: "Tamron 70-200mm f/2.8",
-    category: "Lenses",
-    description:
-      "For compressing ridgelines and reaching distant weather. Heavy, but the reach and sharpness earn their place in the bag.",
+    id: "tamron-70-200",
+    category: "lenses",
     image: tamron70200,
     specs: [
-      { label: "Focal", value: "70-200mm" },
-      { label: "Aperture", value: "f/2.8" },
+      { labelKey: "focal", value: "70-200mm" },
+      { labelKey: "aperture", value: "f/2.8" },
     ],
   },
   {
-    name: "Nikkor 50mm f/1.8G",
-    category: "Lenses",
-    description:
-      "Light, sharp, and kind to faces. The prime I reach for with portraits when I want a quiet background and a natural field of view.",
+    id: "nikkor-50",
+    category: "lenses",
     image: nikkor50,
     specs: [
-      { label: "Focal", value: "50mm" },
-      { label: "Aperture", value: "f/1.8" },
+      { labelKey: "focal", value: "50mm" },
+      { labelKey: "aperture", value: "f/1.8" },
     ],
   },
 ];
 
 export type GearGroup = {
-  category: string;
+  category: GearCategoryKey;
   items: GearItem[];
 };
 
 export function getGearGroups(items: GearItem[] = gearItems): GearGroup[] {
-  const order: string[] = [];
-  const map = new Map<string, GearItem[]>();
+  const order: GearCategoryKey[] = [];
+  const map = new Map<GearCategoryKey, GearItem[]>();
   for (const item of items) {
     if (!map.has(item.category)) {
       map.set(item.category, []);
