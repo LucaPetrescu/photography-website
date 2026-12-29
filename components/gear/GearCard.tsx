@@ -1,7 +1,11 @@
 import Image from "next/image";
+import { useMessages } from "next-intl";
 import type { GearItem } from "@/lib/gear";
 
 export function GearCard({ item, index }: { item: GearItem; index: number }) {
+  const { categories, specLabels, items } = useMessages().gearPage;
+  const copy = items[item.id];
+
   const flip = index % 2 !== 0;
   const num = String(index + 1).padStart(2, "0");
 
@@ -16,7 +20,7 @@ export function GearCard({ item, index }: { item: GearItem; index: number }) {
       >
         <Image
           src={item.image}
-          alt={item.name}
+          alt={copy.name}
           placeholder="blur"
           fill
           sizes="(min-width: 768px) 55vw, 100vw"
@@ -33,25 +37,27 @@ export function GearCard({ item, index }: { item: GearItem; index: number }) {
           >
             {num}
           </span>
-          <p className="mt-5 font-mono text-mono text-muted">{item.category}</p>
+          <p className="mt-5 font-mono text-mono text-muted">
+            {categories[item.category]}
+          </p>
           <h3 className="mt-1.5 font-display text-h1 font-normal leading-tight">
-            {item.name}
+            {copy.name}
           </h3>
-          {item.description && (
+          {copy.description && (
             <p className="mt-5 max-w-[36ch] text-body-sm leading-relaxed text-muted">
-              {item.description}
+              {copy.description}
             </p>
           )}
         </div>
 
-        {item.specs && item.specs.length > 0 && (
+        {item.specs.length > 0 && (
           <dl className="mt-10 border-t border-border pt-5">
             {item.specs.map((spec) => (
               <div
-                key={spec.label}
+                key={spec.labelKey}
                 className="flex justify-between border-b border-border py-2.5 font-mono text-mono"
               >
-                <dt className="text-muted">{spec.label}</dt>
+                <dt className="text-muted">{specLabels[spec.labelKey]}</dt>
                 <dd>{spec.value}</dd>
               </div>
             ))}

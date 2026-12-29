@@ -1,7 +1,14 @@
 import fs from "node:fs";
 import path from "node:path";
+import { getTranslations } from "next-intl/server";
+import type { Locale } from "@/i18n/routing";
 
 const TEMPLATES_DIR = path.join(process.cwd(), "emails");
+
+const TEMPLATE_FILES = {
+  intake: "client-intake-card.html",
+  receipt: "client-receipt-email.html",
+} as const;
 
 export type ContactMessageData = {
   firstName: string;
@@ -12,8 +19,8 @@ export type ContactMessageData = {
   message: string;
 };
 
-function readTemplate(file: string): string {
-  return fs.readFileSync(path.join(TEMPLATES_DIR, file), "utf8");
+function readTemplate(locale: Locale, file: string): string {
+  return fs.readFileSync(path.join(TEMPLATES_DIR, locale, file), "utf8");
 }
 
 function escapeHtml(value: string): string {
@@ -51,10 +58,13 @@ function fillField(html: string, field: string, value: string): string {
   );
 }
 
-export function renderReceiptEmail(
+export async function renderReceiptEmail(
   data: Pick<ContactMessageData, "projectType" | "message">,
-): { html: string; text: string } {
-  const html = readTemplate("client-receipt-email.html")
+  locale: Locale,
+): Promise<{ html: string; text: string }> {
+  const t = await getTranslations({ locale, namespace: "emails.receipt" });
+
+  const html = readTemplate(locale, TEMPLATE_FILES.receipt)
     .replace(
       /<span[^>]*data-field="eventType"[^>]*>[\s\S]*?<\/span\s*>/,
       () => `<span>${escapeHtml(data.projectType)}</span>`,
@@ -65,26 +75,28 @@ export function renderReceiptEmail(
     );
 
   const text = [
-    "Got your message.",
+    t("title"),
     "",
-    "SUMMARY",
+    t("summary"),
     data.projectType,
     "",
-    "YOUR MESSAGE, AS IT ARRIVED",
+    t("messageLabel"),
     data.message.trim(),
     "",
-    "NEXT",
-    "I will get in contact with you within 2–3 days.",
+    t("nextLabel"),
+    t("nextBody"),
   ].join("\n");
 
   return { html, text };
 }
 
-export function renderIntakeEmail(data: ContactMessageData): {
-  html: string;
-  text: string;
-} {
-  let html = readTemplate("client-intake-card.html");
+export async function renderIntakeEmail(
+  data: ContactMessageData,
+  locale: Locale,
+): Promise<{ html: string; text: string }> {
+  const t = await getTranslations({ locale, namespace: "emails.intake" });
+
+  let html = readTemplate(locale, TEMPLATE_FILES.intake);
 
   const fields: Array<[string, string]> = [
     ["name", `${data.firstName} ${data.lastName}`.trim()],
@@ -104,10 +116,10 @@ export function renderIntakeEmail(data: ContactMessageData): {
   );
 
   const text = [
-    `From: ${data.firstName} ${data.lastName}`,
-    `Email: ${data.email}`,
-    `Phone: ${data.phone}`,
-    `Event type: ${data.projectType}`,
+    `${t("from")}: ${data.firstName} ${data.lastName}`,
+    `${t("email")}: ${data.email}`,
+    `${t("phone")}: ${data.phone}`,
+    `${t("eventType")}: ${data.projectType}`,
     "",
     data.message.trim(),
   ].join("\n");

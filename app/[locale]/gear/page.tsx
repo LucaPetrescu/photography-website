@@ -1,30 +1,46 @@
 import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container } from "@/components/ui/Container";
 import { GearSection } from "@/components/gear/GearSection";
 import { CameraAnnotationCard } from "@/components/gear/CameraAnnotationCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { getGearGroups } from "@/lib/gear";
+import { localeFromParams } from "@/i18n/server";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Gear I Use",
-  description:
-    "The camera body and lenses Luca Petrescu carries into the field — a Nikon D750 with two Tamron and Nikkor lenses.",
+type Props = {
+  params: Promise<{ locale: string }>;
 };
 
-export default function GearPage() {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const locale = await localeFromParams(params);
+  const t = await getTranslations({ locale, namespace: "metadata" });
+
+  return buildMetadata({
+    locale,
+    path: "/gear",
+    title: t("gearTitle"),
+    description: t("gearDescription"),
+  });
+}
+
+export default async function GearPage({ params }: Props) {
+  const locale = await localeFromParams(params);
+  setRequestLocale(locale);
+  const t = await getTranslations("gearPage");
   const groups = getGearGroups();
 
   return (
     <div className="pt-16">
       <Container as="section" className="pb-4 pt-12">
         <p className="text-[0.75rem] uppercase tracking-[0.15em] text-muted">
-          Gear I Use
+          {t("eyebrow")}
         </p>
-        <h1 className="mt-4 font-display text-h1 font-normal">The kit</h1>
+        <h1 className="mt-4 font-display text-h1 font-normal">
+          {t("heading")}
+        </h1>
         <p className="mt-4 max-w-[54ch] text-body-lg text-muted">
-          People ask, so here it is. None of it matters as much as being there
-          at the right hour — but a light, weather-sealed setup means I actually
-          want to carry it up the hill.
+          {t("intro")}
         </p>
       </Container>
 
@@ -38,10 +54,8 @@ export default function GearPage() {
         ))}
 
         <p className="mt-10 max-w-[60ch] border border-border p-5 text-[0.875rem] text-muted">
-          <strong className="font-medium text-text">A note on links.</strong>{" "}
-          You won&rsquo;t find any here &mdash; no affiliate trackers, no
-          referral codes. I don&rsquo;t earn anything if you buy. Use what you
-          have; the best camera is the one you brought.
+          <strong className="font-medium text-text">{t("noteTitle")}</strong>{" "}
+          {t("noteBody")}
         </p>
       </Container>
     </div>

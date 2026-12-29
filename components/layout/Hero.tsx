@@ -1,5 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 import { ChevronDown } from "lucide-react";
+import { getTranslations } from "next-intl/server";
 import { HeroActions } from "./HeroActions";
 
 type HeroProps = {
@@ -15,10 +16,18 @@ type HeroProps = {
  * The photograph is the LCP element, so it is prioritized and blurred up from
  * a placeholder.
  */
-export function Hero({ image, imageAlt, eyebrow, headline, lead }: HeroProps) {
+export async function Hero({
+  image,
+  imageAlt,
+  eyebrow,
+  headline,
+  lead,
+}: HeroProps) {
+  const t = await getTranslations("a11y");
+
   return (
     <section
-      aria-label="Introduction"
+      aria-label={t("heroRegion")}
       className="relative flex h-screen min-h-[560px] w-full items-center justify-center overflow-hidden bg-bg"
     >
       <Image

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useFormStatus } from "react-dom";
 import { Loader2, Send } from "lucide-react";
 
@@ -9,6 +10,7 @@ import { Loader2, Send } from "lucide-react";
  * Server Action is in flight.
  */
 export function SubmitButton() {
+  const t = useTranslations("contactForm");
   const { pending } = useFormStatus();
 
   return (
@@ -21,11 +23,11 @@ export function SubmitButton() {
       {pending ? (
         <>
           <Loader2 size={16} className="animate-spin" aria-hidden="true" />
-          Sending…
+          {t("sending")}
         </>
       ) : (
         <>
-          Send message
+          {t("submit")}
           <Send size={16} aria-hidden="true" />
         </>
       )}

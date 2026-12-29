@@ -1,21 +1,25 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { ChevronDown } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { Link, usePathname } from "@/i18n/navigation";
 import { siteConfig } from "@/lib/siteConfig";
 import { cn } from "@/lib/cn";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
+import {
+  LanguageSwitch,
+  LanguageSwitchAnnouncement,
+} from "@/components/layout/LanguageSwitch";
 
 const GALLERY_GROUP_HREFS = ["/gallery", "/services"];
 
-const GALLERY_GROUP_LABEL = "What I Do";
-
 export function SiteHeader() {
   const pathname = usePathname();
+  const t = useTranslations("nav");
+  const tA11y = useTranslations("a11y");
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -42,15 +46,19 @@ export function SiteHeader() {
           : "border-b border-transparent bg-transparent",
       )}
     >
+      <LanguageSwitchAnnouncement />
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-6 md:px-10">
         <Link
           href="/"
-          className="font-sans text-sm font-medium uppercase tracking-[0.2em] text-text transition-colors hover:text-muted"
+          className="shrink-0 whitespace-nowrap font-sans text-sm font-medium uppercase tracking-[0.2em] text-text transition-colors hover:text-muted"
         >
           Luca Petrescu
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
+        <nav
+          className="hidden items-center gap-7 lg:flex"
+          aria-label={tA11y("primaryNav")}
+        >
           {siteConfig.nav.map((item) => {
             // "Services" renders inside the "What I Do" dropdown, not as its own link.
             if (item.href === "/services") return null;
@@ -60,13 +68,13 @@ export function SiteHeader() {
                 <DropdownMenu.Root key={item.href}>
                   <DropdownMenu.Trigger
                     className={cn(
-                      "flex items-center gap-1 text-[0.75rem] uppercase tracking-[0.15em] outline-none transition-colors",
+                      "flex items-center gap-1 whitespace-nowrap text-[0.75rem] uppercase tracking-[0.15em] outline-none transition-colors",
                       galleryGroupActive
                         ? "text-text"
                         : "text-muted hover:text-text",
                     )}
                   >
-                    {GALLERY_GROUP_LABEL}
+                    {t("whatIDo")}
                     <ChevronDown
                       size={13}
                       strokeWidth={1.75}
@@ -87,13 +95,13 @@ export function SiteHeader() {
                               isActive(subItem.href) ? "page" : undefined
                             }
                             className={cn(
-                              "block px-4 py-2 text-[0.75rem] uppercase tracking-[0.15em] outline-none transition-colors",
+                              "block whitespace-nowrap px-4 py-2 text-[0.75rem] uppercase tracking-[0.15em] outline-none transition-colors",
                               isActive(subItem.href)
                                 ? "text-text"
                                 : "text-muted hover:text-text",
                             )}
                           >
-                            {subItem.label}
+                            {t(subItem.key)}
                           </Link>
                         </DropdownMenu.Item>
                       ))}
@@ -109,16 +117,17 @@ export function SiteHeader() {
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
                 className={cn(
-                  "text-[0.75rem] uppercase tracking-[0.15em] transition-colors",
+                  "whitespace-nowrap text-[0.75rem] uppercase tracking-[0.15em] transition-colors",
                   isActive(item.href)
                     ? "text-text"
                     : "text-muted hover:text-text",
                 )}
               >
-                {item.label}
+                {t(item.key)}
               </Link>
             );
           })}
+          <LanguageSwitch />
           <ThemeToggle className="inline-flex h-5 w-5 items-center justify-center text-muted transition-colors hover:text-text" />
         </nav>
 

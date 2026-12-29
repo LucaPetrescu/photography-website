@@ -1,43 +1,56 @@
 import type { Metadata } from "next";
 import { Mail, Phone, MapPin } from "lucide-react";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container } from "@/components/ui/Container";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { ContactSuccess } from "@/components/contact/ContactSuccess";
 import { siteConfig } from "@/lib/siteConfig";
+import { localeFromParams } from "@/i18n/server";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Get in touch with Luca Petrescu about private sessions, events, or a personalized shoot.",
-};
-
-const contactMethods = [
-  {
-    icon: Mail,
-    label: "Email",
-    value: siteConfig.email,
-    href: `mailto:${siteConfig.email}`,
-  },
-  {
-    icon: Phone,
-    label: "Phone",
-    value: siteConfig.phone,
-    href: `tel:${siteConfig.phone.replace(/\s+/g, "")}`,
-  },
-  {
-    icon: MapPin,
-    label: "Location",
-    value: `${siteConfig.location}`,
-    href: undefined,
-  },
-];
-
-type ContactPageProps = {
+type Props = {
+  params: Promise<{ locale: string }>;
   searchParams: Promise<{ sent?: string }>;
 };
 
-export default async function ContactPage({ searchParams }: ContactPageProps) {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const locale = await localeFromParams(params);
+  const t = await getTranslations({ locale, namespace: "metadata" });
+
+  return buildMetadata({
+    locale,
+    path: "/contact",
+    title: t("contactTitle"),
+    description: t("contactDescription"),
+  });
+}
+
+export default async function ContactPage({ params, searchParams }: Props) {
+  const locale = await localeFromParams(params);
+  setRequestLocale(locale);
   const { sent } = await searchParams;
+  const t = await getTranslations("contactPage");
+
+  const contactMethods = [
+    {
+      icon: Mail,
+      label: t("emailLabel"),
+      value: siteConfig.email,
+      href: `mailto:${siteConfig.email}`,
+    },
+    {
+      icon: Phone,
+      label: t("phoneLabel"),
+      value: siteConfig.phone,
+      href: `tel:${siteConfig.phone.replace(/\s+/g, "")}`,
+    },
+    {
+      icon: MapPin,
+      label: t("locationLabel"),
+      value: t("locationValue"),
+      href: undefined,
+    },
+  ];
 
   return (
     <div className="pt-16">
@@ -45,19 +58,17 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
         <div className="grid gap-12 pb-20 pt-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
           <aside>
             <p className="text-[0.75rem] uppercase tracking-[0.15em] text-muted">
-              Contact
+              {t("eyebrow")}
             </p>
             <h1 className="mt-4 font-display text-h1 font-normal">
-              Let&rsquo;s make something.
+              {t("heading")}
             </h1>
             <p className="mt-4 max-w-[42ch] text-body-lg text-muted">
-              Private sessions, events, or something personalized &mdash; tell
-              me a little about what you have in mind and I&rsquo;ll reply
-              within a couple of days.
+              {t("intro")}
             </p>
 
             <h2 className="mt-10 font-display text-h3 font-normal">
-              Contact Information
+              {t("methodsHeading")}
             </h2>
             <div className="mt-6 grid gap-6">
               {contactMethods.map((method) => {

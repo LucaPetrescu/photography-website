@@ -1,0 +1,305 @@
+{
+  "metadata": {
+    "siteTitle": "Luca Petrescu Photography — Ședințe foto private, evenimente și fotografie personalizată",
+    "description": "Ședințe private, evenimente și ședințe foto personalizate — direct cu Luca, din București, România.",
+    "aboutTitle": "Despre mine",
+    "aboutDescription": "Luca Petrescu este fotograf în București, România, și lucrează direct cu clienții la ședințe private, evenimente și ședințe personalizate.",
+    "servicesTitle": "Servicii",
+    "servicesDescription": "Ședințe private, acoperire de evenimente și pachete foto personalizate de la Luca Petrescu.",
+    "galleryTitle": "Galerie",
+    "galleryDescription": "Galerie foto de Luca Petrescu — ședințe private, evenimente și lucrări personalizate, din București, România.",
+    "eventsTitle": "Evenimente",
+    "eventsDescription": "Fotografie de eveniment de Luca Petrescu — fiecare eveniment, arhivat după nume și anul în care a avut loc.",
+    "gearTitle": "Echipamentul meu",
+    "gearDescription": "Aparatul și obiectivele pe care Luca Petrescu le ia în teren — un Nikon D750 cu două obiective Tamron și un Nikkor.",
+    "contactTitle": "Contact",
+    "contactDescription": "Contactează-l pe Luca Petrescu pentru ședințe private, evenimente sau o ședință personalizată.",
+    "categoryDescription": "{category} — fotografie de Luca Petrescu."
+  },
+  "nav": {
+    "overview": "Overview",
+    "gallery": "Galerie",
+    "services": "Servicii",
+    "about": "Despre mine",
+    "gear": "Echipamentul meu",
+    "contact": "Contact",
+    "whatIDo": "Cu ce mă ocup"
+  },
+  "a11y": {
+    "skipToContent": "Sari la conținut",
+    "primaryNav": "Navigare principală",
+    "mobileNav": "Meniu mobil",
+    "footerNav": "Subsol",
+    "openNav": "Deschide meniul de navigare",
+    "closeNav": "Închide meniul de navigare",
+    "navDescription": "Linkuri principale de navigare.",
+    "localeSwitcher": "Limbă",
+    "localeName": "Română",
+    "localeAnnouncement": "Limba a fost schimbată în {language}.",
+    "heroRegion": "Introducere",
+    "instagram": "Instagram",
+    "email": "Email"
+  },
+  "themeToggle": {
+    "toLight": "Comută la modul luminos",
+    "toDark": "Comută la modul întunecat"
+  },
+  "footer": {
+    "rights": "© {year} {name}. Toate drepturile rezervate."
+  },
+  "common": {
+    "photoCount": "{count, plural, one {# fotografie} few {# fotografii} other {# de fotografii}}",
+    "viewSeriesAria": "Vezi {label} — {count, plural, one {# fotografie} few {# fotografii} other {# de fotografii}}"
+  },
+  "home": {
+    "heroImageAlt": "Luca Petrescu - Fotograf",
+    "heroEyebrow": "Ședințe foto individuale · Evenimente · Proiecte foto personalizate",
+    "heroLead": "Servicii de fotografie — București, România.",
+    "heroCtaGallery": "Mergi la galerie",
+    "heroCtaServices": "Vezi serviciile",
+    "aboutHeading": "Modul meu de lucru",
+    "aboutBody": "Ofer sesiuni foto private, fotografie de evenimente și proiecte foto în funcție de preferințe — momente reale, surprinse direct, fără studio și fără intermediari. Fiecare ședință pornește de la oamenii cu care lucrez, nu de la un șablon.",
+    "learnMore": "Află mai multe despre mine",
+    "viewAll": "Vezi toate fotografiile"
+  },
+  "about": {
+    "eyebrow": "Despre mine",
+    "heading": "Bună — sunt Luca.",
+    "intro": "Sunt un fotograf din București. Mă ocup cu fotografie pentru ședințe foto individuale, de cuplu sau de familie, evenimente și proiecte personalizate.",
+    "imageAlt": "Luca Petrescu în biroul său",
+    "p1": "Lucrez pe cont propriu din propria inițiativa. În ceea ce provește colaborarea dintre noi, nu există vreun intermediar, fie acesta un manager sau vreun studio — îmi scrii, planificăm ședința împreună, iar eu mă voi ocupa de restul.",
+    "p2": "Îmi place să planific totul din timp, așa că înainte de ședință stabilim exact ceea ce îți dorești: tipul de imagini, locația, ora. Când lucrurile sunt clare de la început, ședința va fi una relaxată și ne putem concentra pe strict pe fotografii.",
+    "p3": "Ședințele se desfășoară într-un cadru profesionist, dar relaxat. Ne facem treaba și rămâne loc și de conversație pe parcurs. Punerea în scenă e ținută la minim, iar ideile tale sunt binevenite în timpul ședinței. Cel mai mult îmi doresc să te simți suficient de confortabil încât să uiți de aparat.",
+    "howIWorkHeading": "Cum lucrez",
+    "howIWorkP1": "Accept ședințe foto individuale, evenimente și comenzi personalizate, planificate în funcție de ceea ce ai nevoie.",
+    "howIWorkP2": "Ședințele individuale / de cuplu și evenimentele au preț fix. Doar comenzile personalizate se cotează separat.",
+    "bullets": {
+      "appointment": "Programează-te la telefon sau prin formularul de contact.",
+      "invoice": "Fiecare serviciu vine cu factură.",
+      "deposit": "Data se rezervă cu un avans."
+    },
+    "pinterest": "Dacă ai un moodboard sau un vision board pe Pinterest, trimite-mi-l — îmi dă o idee clară despre ce cauți și putem discuta ideile împreună.",
+    "unsure": "Nu ești sigur care variantă ți se potrivește? Nicio problemă — scrie-mi și găsim împreună soluția.",
+    "cta": "Hai să vorbim",
+    "facts": {
+      "basedLabel": "Locație",
+      "basedValue": "București",
+      "basedCaption": "România"
+    }
+  },
+  "servicesPage": {
+    "eyebrow": "Servicii",
+    "heading": "Ce pot fotografia pentru tine.",
+    "intro": "Trei moduri de a lucra împreună — alege-l pe cel potrivit sau scrie-mi și găsim soluția.",
+    "ctaText": "Ești gata să rezervi sau încă te gândești? Spune-mi ce ai în minte.",
+    "ctaButton": "Contactează-mă",
+    "items": {
+      "private-session": {
+        "name": "Ședință privată",
+        "description": "Ședințe de portret unu-la-unu — solo, cuplu sau familie. Lumină naturală, ritm relaxat și o serie de imagini care chiar arată ca tine.",
+        "details": [
+          "Portrete individuale, de cuplu sau de familie",
+          "La locație sau în studio"
+        ],
+        "priceTag": "Tarif ședință",
+        "priceLabel": "500 RON",
+        "priceMeta": "1–2 ore · fotografiile în maximum o săptămână"
+      },
+      "events": {
+        "name": "Evenimente",
+        "description": "Nunti, evenimente corporate, zile de naștere și orice altceva între ele. Acoperire în stil documentar care surprinde momentele pe care altfel le-ai rata.",
+        "details": [
+          "Momente spontane și poze aranjate",
+          "Galerie de previzualizare rapidă (tot în maximum o săptămână)"
+        ],
+        "priceTag": "Începând de la",
+        "priceLabel": "3000 RON",
+        "priceMeta": "Jumătate de zi · opțiuni pentru zi întreagă"
+      },
+      "personalized": {
+        "name": "Ofertă personalizată",
+        "description": "Nu ești sigur ce categorie ți se potrivește? Spune-mi ce ai în minte și îți construiesc un pachet în jurul bugetului, calendarului și locației tale.",
+        "details": [
+          "Domeniu și preț stabilite împreună",
+          "Ședințe pe mai multe zile sau recurente — binevenite",
+          "Un telefon scurt sau un email ca să planificăm"
+        ],
+        "priceTag": "Preț",
+        "priceLabel": "Ofertă personalizată",
+        "priceMeta": "Stabilită după cerințele tale"
+      }
+    }
+  },
+  "gallery": {
+    "eyebrow": "Galerie",
+    "heading": "Fotografiile, împărțite pe categorii.",
+    "categories": {
+      "events": "Evenimente",
+      "people": "Oameni",
+      "places": "Destinații",
+      "studio": "Studio"
+    }
+  },
+  "eventsPage": {
+    "eyebrow": "Galerie · Evenimente",
+    "heading": "Evenimente.",
+    "intro": "Fiecare eveniment, după nume și anul în care a avut loc.",
+    "index": "Index",
+    "nameDate": "Nume / Dată",
+    "empty": "Încă nu am arhivat niciun eveniment.",
+    "ctaText": "Pregătești un eveniment? Spune-mi la ce anume te-ai gândit.",
+    "ctaButton": "Contactează-mă"
+  },
+  "lightbox": {
+    "photoAltAlbum": "Fotografie din {label}",
+    "photoAltSeries": "Fotografie din seria {series}",
+    "viewerLabel": "Vizualizator imagini",
+    "viewerRoleDescription": "vizualizator de imagini",
+    "viewerDescription": "Fotografie la dimensiune completă, {current} din {total}",
+    "close": "Închide vizualizatorul",
+    "previous": "Imaginea anterioară",
+    "next": "Imaginea următoare"
+  },
+  "gearPage": {
+    "eyebrow": "Echipamentul meu",
+    "heading": "Echipamentul",
+    "intro": "Lumea mă întreabă, așa că iată-l. Nimic nu contează la fel de mult ca să fii acolo la ora potrivită — dar un echipament ușor și protejat de intemperii face să-mi vină să-l car până sus pe deal.",
+    "noteTitle": "O notă despre linkuri.",
+    "noteBody": "Nu vei găsi niciunul aici — fără trackere de afiliere, fără coduri de recomandare. Nu câștig nimic dacă cumperi. Folosește ce ai; cel mai bun aparat e cel pe care l-ai adus.",
+    "categories": {
+      "lenses": "Obiective"
+    },
+    "specLabels": {
+      "focal": "Distanță focală",
+      "aperture": "Diafragmă"
+    },
+    "annotation": {
+      "subtitle": "DSLR full-frame · 2014",
+      "imageAlt": "Aparat foto Nikon D750, vedere din față",
+      "items": {
+        "body": {
+          "label": "Corp din aliaj de magneziu",
+          "description": "Protejat la intemperii și praf, 840 g cu bateria"
+        },
+        "mount": {
+          "label": "Montură Nikon F",
+          "description": "Bayonet de 58 mm — compatibil cu toate obiectivele Nikon F din 1959"
+        },
+        "grip": {
+          "label": "Grip cauciucat",
+          "description": "Grip adânc și conturat pentru control cu o singură mână"
+        },
+        "af-lamp": {
+          "label": "Lampă AF",
+          "description": "Se aprinde în lumină slabă pentru a ajuta autofocusul cu detecție de fază"
+        },
+        "strap": {
+          "label": "Curea de prindere",
+          "description": "Punct de atașare triunghiular pentru curelele aparatului"
+        }
+      }
+    },
+    "items": {
+      "tamron-24-70": {
+        "name": "Tamron 24-70mm f/2.8",
+        "description": "Obiectivul pe care îl folosesc cel mai des, de departe. Suficient de larg pentru peisaje mari, suficient de lung pentru compoziții mai strânse — cel care stă montat majoritatea zilelor."
+      },
+      "tamron-70-200": {
+        "name": "Tamron 70-200mm f/2.8",
+        "description": "Pentru a comprima liniile munților și a ajunge la vremea din depărtare. Greu, dar distanța și claritatea își merită locul în geantă."
+      },
+      "nikkor-50": {
+        "name": "Nikkor 50mm f/1.8G",
+        "description": "Ușor, clar și blând cu fețele. Obiectivul fix pe care îl aleg pentru portrete când vreau un fundal liniștit și un câmp vizual natural."
+      }
+    }
+  },
+  "contactPage": {
+    "eyebrow": "Contact",
+    "heading": "Hai să facem ceva.",
+    "intro": "Ședințe private, evenimente sau ceva personalizat — spune-mi puțin despre ce ai în minte și îți răspund în câteva zile.",
+    "methodsHeading": "Date de contact",
+    "emailLabel": "Email",
+    "phoneLabel": "Telefon",
+    "locationLabel": "Locație",
+    "locationValue": "București, România"
+  },
+  "contactForm": {
+    "heading": "Trimite un mesaj",
+    "intro": "Completează formularul de mai jos și îți răspund în câteva zile.",
+    "firstName": "Prenume",
+    "firstNamePlaceholder": "Prenumele tău",
+    "lastName": "Nume",
+    "lastNamePlaceholder": "Numele tău",
+    "email": "Email",
+    "emailPlaceholder": "nume@exemplu.com",
+    "phone": "Telefon",
+    "phonePlaceholder": "+40 712 345 678",
+    "projectType": "Despre ce este vorba?",
+    "projectTypePlaceholder": "Alege o opțiune",
+    "projectTypes": {
+      "private-session": "Ședință privată",
+      "events": "Evenimente",
+      "personalized": "Ofertă personalizată",
+      "not-sure": "Încă nu sunt sigur"
+    },
+    "message": "Mesaj",
+    "messagePlaceholder": "Spune-mi despre proiect, date și locație.",
+    "honeypotLabel": "Companie",
+    "emailAlternative": "Preferi emailul?",
+    "submit": "Trimite mesajul",
+    "sending": "Se trimite…",
+    "invalidCount": "{count, plural, one {Există o problemă în formular.} few {Există # probleme în formular.} other {Există # de probleme în formular.}}",
+    "errors": {
+      "firstNameRequired": "Te rog introdu prenumele.",
+      "firstNameTooLong": "Prenumele este puțin prea lung.",
+      "lastNameRequired": "Te rog introdu numele.",
+      "lastNameTooLong": "Numele este puțin prea lung.",
+      "emailInvalid": "Te rog introdu o adresă de email validă.",
+      "emailTooLong": "Adresa de email este puțin prea lungă.",
+      "phoneRequired": "Te rog introdu numărul de telefon.",
+      "phoneTooLong": "Numărul de telefon este puțin prea lung.",
+      "phoneInvalid": "Te rog introdu un număr de telefon valid.",
+      "projectTypeRequired": "Te rog alege despre ce este vorba.",
+      "messageTooShort": "Adaugă te rog un mesaj scurt ca să știu cum te pot ajuta.",
+      "messageTooLong": "Mesajul este puțin prea lung."
+    },
+    "submitErrors": {
+      "notConfigured": "Emailul nu este încă configurat. Scrie-mi direct la {email}.",
+      "sendFailed": "Ceva nu a mers la trimiterea mesajului. Scrie-mi direct la {email}."
+    }
+  },
+  "contactSuccess": {
+    "heading": "Mulțumesc — mesajul tău este pe drum.",
+    "body": "Citesc personal fiecare mesaj și de obicei răspund în două zile. Dacă e urgent, mă poți contacta oricând direct la <mail>{email}</mail>.",
+    "sendAnother": "Trimite alt mesaj",
+    "backToGallery": "Înapoi la galerie"
+  },
+  "notFound": {
+    "title": "Cadrul acesta nu există.",
+    "body": "Pagina căutată s-a mutat sau nu a existat niciodată. Hai să te ducem înapoi la lucrări.",
+    "home": "Înapoi acasă",
+    "gallery": "Vezi galeria"
+  },
+  "emails": {
+    "intakeSubject": "[Portfolio] {projectType} — {name}",
+    "receiptSubject": "Am primit mesajul tău — {brand}",
+    "intake": {
+      "from": "De la",
+      "email": "Email",
+      "phone": "Telefon",
+      "eventType": "Tip de proiect"
+    },
+    "receipt": {
+      "title": "Am primit mesajul tău.",
+      "summary": "REZUMAT",
+      "messageLabel": "MESAJUL TĂU, EXACT CUM A VENIT",
+      "nextLabel": "URMEAZĂ",
+      "nextBody": "Te voi contacta în 2–3 zile."
+    }
+  },
+  "opengraph": {
+    "eyebrow": "Ședințe foto individuale · Evenimente · Proiecte foto personalizate",
+    "footer": "Fotografie — București, România"
+  }
+}

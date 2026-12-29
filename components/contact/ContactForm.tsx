@@ -4,16 +4,20 @@ import {
   useActionState,
   useEffect,
   useId,
+  useMemo,
   useRef,
   useState,
   type FormEvent,
 } from "react";
 import { AlertCircle } from "lucide-react";
-import { submitContact } from "@/app/contact/actions";
+import { useLocale, useMessages, useTranslations } from "next-intl";
+import { submitContact } from "@/app/[locale]/contact/actions";
 import {
-  contactInitialState,
-  contactSchema,
+  CONTACT_ERROR_KEYS,
   PROJECT_TYPES,
+  contactInitialState,
+  createContactSchema,
+  type ContactErrorMessages,
   type ContactInput,
 } from "@/lib/validation";
 import { siteConfig } from "@/lib/siteConfig";
@@ -55,11 +59,6 @@ const FIELDS = Object.keys(FIELD_KEYS) as FieldName[];
 
 const MESSAGE_SETTLE_MS = 1000;
 
-function validateField(field: FieldName, value: string): string | undefined {
-  const result = contactSchema.shape[field].safeParse(value);
-  return result.success ? undefined : result.error.issues[0]?.message;
-}
-
 function readForm(form: HTMLFormElement): Record<FieldName, string> {
   const data = new FormData(form);
   const read = (key: FieldName) => {
@@ -82,6 +81,20 @@ export function ContactForm() {
     submitContact,
     contactInitialState,
   );
+  const t = useTranslations("contactForm");
+  const e = useTranslations("contactForm.errors");
+  const locale = useLocale();
+
+  // Rebuild the schema when the language changes so field errors localize.
+  const schema = useMemo(() => {
+    const messages = Object.fromEntries(
+      CONTACT_ERROR_KEYS.map((key) => [key, e(key)]),
+    ) as ContactErrorMessages;
+    return createContactSchema(messages);
+  }, [e]);
+
+  const projectTypeLabels = useMessages().contactForm.projectTypes;
+
   const uid = useId();
   const ids = {
     firstName: `${uid}-first-name`,
@@ -120,6 +133,14 @@ export function ContactForm() {
   const formError = state.ok ? undefined : state.formError;
   const values = state.ok ? undefined : state.values;
   const serverErrors = state.ok ? {} : state.errors;
+
+  const validateField = (
+    field: FieldName,
+    value: string,
+  ): string | undefined => {
+    const result = schema.shape[field].safeParse(value);
+    return result.success ? undefined : result.error.issues[0]?.message;
+  };
 
   const fieldError = (field: FieldName): string | undefined => {
     if (clientErrors[field]) return clientErrors[field];
@@ -212,25 +233,24 @@ export function ContactForm() {
       className="grid gap-5"
       noValidate
     >
+      <input type="hidden" name="locale" value={locale} />
+
       <div>
-        <h2 className="font-display text-h2 font-normal">Send a Message</h2>
-        <p className="mt-2 text-body-sm text-muted">
-          Fill out the form below and I&rsquo;ll get back to you within a couple
-          of days.
-        </p>
+        <h2 className="font-display text-h2 font-normal">{t("heading")}</h2>
+        <p className="mt-2 text-body-sm text-muted">{t("intro")}</p>
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="grid content-start gap-1.5">
           <label htmlFor={ids.firstName} className="text-body-sm font-medium">
-            First name
+            {t("firstName")}
           </label>
           <input
             id={ids.firstName}
             name="firstName"
             type="text"
             autoComplete="given-name"
-            placeholder="Your first name"
+            placeholder={t("firstNamePlaceholder")}
             defaultValue={values?.firstName ?? ""}
             onBlur={(event) =>
               handleBlur("firstName", event.currentTarget.value)
@@ -247,14 +267,14 @@ export function ContactForm() {
 
         <div className="grid content-start gap-1.5">
           <label htmlFor={ids.lastName} className="text-body-sm font-medium">
-            Last name
+            {t("lastName")}
           </label>
           <input
             id={ids.lastName}
             name="lastName"
             type="text"
             autoComplete="family-name"
-            placeholder="Your last name"
+            placeholder={t("lastNamePlaceholder")}
             defaultValue={values?.lastName ?? ""}
             onBlur={(event) =>
               handleBlur("lastName", event.currentTarget.value)
@@ -273,14 +293,14 @@ export function ContactForm() {
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="grid content-start gap-1.5">
           <label htmlFor={ids.email} className="text-body-sm font-medium">
-            Email
+            {t("email")}
           </label>
           <input
             id={ids.email}
             name="email"
             type="email"
             autoComplete="email"
-            placeholder="you@example.com"
+            placeholder={t("emailPlaceholder")}
             defaultValue={values?.email ?? ""}
             onBlur={(event) => handleBlur("email", event.currentTarget.value)}
             onChange={(event) =>
@@ -295,7 +315,7 @@ export function ContactForm() {
 
         <div className="grid content-start gap-1.5">
           <label htmlFor={ids.phone} className="text-body-sm font-medium">
-            Phone
+            {t("phone")}
           </label>
           <input
             id={ids.phone}
@@ -303,7 +323,7 @@ export function ContactForm() {
             type="tel"
             inputMode="tel"
             autoComplete="tel"
-            placeholder="+40 712 345 678"
+            placeholder={t("phonePlaceholder")}
             defaultValue={values?.phone ?? ""}
             onBlur={(event) => handleBlur("phone", event.currentTarget.value)}
             onChange={(event) =>
@@ -319,7 +339,7 @@ export function ContactForm() {
 
       <div className="grid content-start gap-1.5">
         <label htmlFor={ids.projectType} className="text-body-sm font-medium">
-          What&rsquo;s this about?
+          {t("projectType")}
         </label>
         <select
           id={ids.projectType}
@@ -336,11 +356,11 @@ export function ContactForm() {
           className={cn(inputBase, projectTypeError && inputError)}
         >
           <option value="" disabled>
-            Select one
+            {t("projectTypePlaceholder")}
           </option>
           {PROJECT_TYPES.map((type) => (
             <option key={type} value={type}>
-              {type}
+              {projectTypeLabels[type]}
             </option>
           ))}
         </select>
@@ -349,13 +369,13 @@ export function ContactForm() {
 
       <div className="grid content-start gap-1.5">
         <label htmlFor={ids.message} className="text-body-sm font-medium">
-          Message
+          {t("message")}
         </label>
         <textarea
           id={ids.message}
           name="message"
           rows={6}
-          placeholder="Tell me about the project, dates, and location."
+          placeholder={t("messagePlaceholder")}
           defaultValue={values?.message ?? ""}
           onBlur={(event) => handleMessageBlur(event.currentTarget.value)}
           onChange={(event) => handleMessageChange(event.currentTarget.value)}
@@ -375,7 +395,7 @@ export function ContactForm() {
         aria-hidden="true"
         className="absolute left-[-9999px] h-0 w-0 overflow-hidden"
       >
-        <label htmlFor={`${uid}-company`}>Company</label>
+        <label htmlFor={`${uid}-company`}>{t("honeypotLabel")}</label>
         <input
           id={`${uid}-company`}
           name="company"
@@ -388,7 +408,7 @@ export function ContactForm() {
       <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <SubmitButton />
         <span className="text-[0.8125rem] text-muted">
-          Prefer email?{" "}
+          {t("emailAlternative")}{" "}
           <a
             href={`mailto:${siteConfig.email}`}
             className="text-accent underline underline-offset-2"
@@ -402,7 +422,7 @@ export function ContactForm() {
         {formError
           ? formError
           : announcedCount !== null && announcedCount > 0
-            ? `There ${announcedCount === 1 ? "is 1 problem" : `are ${announcedCount} problems`} with the form.`
+            ? t("invalidCount", { count: announcedCount })
             : ""}
       </p>
 

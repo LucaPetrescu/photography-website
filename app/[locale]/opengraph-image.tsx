@@ -1,11 +1,24 @@
 import { ImageResponse } from "next/og";
+import { hasLocale } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { siteConfig } from "@/lib/siteConfig";
+import { routing } from "@/i18n/routing";
 
-export const alt = `${siteConfig.brand} — Private Sessions, Events & Personalized Photography`;
+export const alt = siteConfig.brand;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
+type Props = {
+  params: Promise<{ locale: string }>;
+};
+
+export default async function OpengraphImage({ params }: Props) {
+  const { locale: rawLocale } = await params;
+  const locale = hasLocale(routing.locales, rawLocale)
+    ? rawLocale
+    : routing.defaultLocale;
+  const t = await getTranslations({ locale, namespace: "opengraph" });
+
   return new ImageResponse(
     <div
       style={{
@@ -29,13 +42,13 @@ export default function OpengraphImage() {
           marginBottom: 24,
         }}
       >
-        Private Sessions &middot; Events &middot; Personalized Shoots
+        {t("eyebrow")}
       </div>
       <div style={{ fontSize: 84, fontWeight: 400, lineHeight: 1.05 }}>
         {siteConfig.name}
       </div>
       <div style={{ fontSize: 28, color: "#888888", marginTop: 20 }}>
-        Photography &mdash; Bucharest, Romania
+        {t("footer")}
       </div>
     </div>,
     { ...size },

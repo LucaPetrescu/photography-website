@@ -1,35 +1,53 @@
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { listEvents } from "@/lib/events";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { PhotoWall } from "@/components/gallery/PhotoWall";
+import { localeFromParams } from "@/i18n/server";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Events",
-  description:
-    "Event photography by Luca Petrescu — every event, filed under its name and the year it happened.",
+type Props = {
+  params: Promise<{ locale: string }>;
 };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const locale = await localeFromParams(params);
+  const t = await getTranslations({ locale, namespace: "metadata" });
+
+  return buildMetadata({
+    locale,
+    path: "/gallery/events",
+    title: t("eventsTitle"),
+    description: t("eventsDescription"),
+  });
+}
 
 function pad(index: number): string {
   return String(index + 1).padStart(2, "0");
 }
 
-function photoCount(count: number): string {
-  return `${count} ${count === 1 ? "photograph" : "photographs"}`;
-}
+export default async function EventsPage({ params }: Props) {
+  const locale = await localeFromParams(params);
+  setRequestLocale(locale);
 
-export default async function EventsPage() {
-  const events = await listEvents();
+  const [events, t, tCommon] = await Promise.all([
+    listEvents(locale),
+    getTranslations("eventsPage"),
+    getTranslations("common"),
+  ]);
 
   return (
     <main id="main" className="pt-16">
       <Container className="pb-2 pt-12">
-        <p className="text-eyebrow uppercase text-muted">Gallery · Events</p>
-        <h1 className="mt-4 font-display text-h1 font-normal">Events.</h1>
+        <p className="text-eyebrow uppercase text-muted">{t("eyebrow")}</p>
+        <h1 className="mt-4 font-display text-h1 font-normal">
+          {t("heading")}
+        </h1>
         <p className="mt-5 max-w-[var(--container-prose)] text-body-lg text-muted">
-          Every event, filed under its name and the year it happened.
+          {t("intro")}
         </p>
       </Container>
 
@@ -37,8 +55,8 @@ export default async function EventsPage() {
         <>
           <Container as="section" className="pb-4 pt-10 md:pt-14">
             <div className="flex items-center justify-between text-[0.6875rem] uppercase tracking-[0.15em] text-subtle">
-              <span>Index</span>
-              <span>Name / Date</span>
+              <span>{t("index")}</span>
+              <span>{t("nameDate")}</span>
             </div>
 
             <ol className="mt-4 border-t border-border">
@@ -99,7 +117,7 @@ export default async function EventsPage() {
                     </div>
 
                     <p className="flex-none font-mono text-mono text-muted md:pt-3">
-                      {photoCount(event.photos.length)}
+                      {tCommon("photoCount", { count: event.photos.length })}
                     </p>
                   </div>
                 </Reveal>
@@ -118,17 +136,15 @@ export default async function EventsPage() {
         </>
       ) : (
         <Container className="pt-12">
-          <p className="text-body-lg text-muted">No events filed yet.</p>
+          <p className="text-body-lg text-muted">{t("empty")}</p>
         </Container>
       )}
 
       <Container className="pb-16 pt-20 md:pb-24 md:pt-28">
         <Reveal className="flex flex-col items-start gap-4 border-t border-border pt-10 md:flex-row md:items-center md:justify-between">
-          <p className="max-w-[46ch] text-body-lg">
-            Have an event coming up? Tell me what you have in mind.
-          </p>
+          <p className="max-w-[46ch] text-body-lg">{t("ctaText")}</p>
           <Button href="/contact" className="h-12 flex-none">
-            Get in touch
+            {t("ctaButton")}
             <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
           </Button>
         </Reveal>

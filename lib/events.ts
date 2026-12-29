@@ -6,21 +6,6 @@ import { readExifCaptureDate } from "./exifDate";
 const EVENTS_ROOT = path.join(process.cwd(), "public", "assets", "events");
 const EVENT_FOLDER_PREFIX = "events";
 
-const MONTHS = [
-  "JAN",
-  "FEB",
-  "MAR",
-  "APR",
-  "MAY",
-  "JUN",
-  "JUL",
-  "AUG",
-  "SEP",
-  "OCT",
-  "NOV",
-  "DEC",
-] as const;
-
 /**
  * Curated archive order. Folders not listed here fall in after these,
  * alphabetically, so adding an event folder never breaks the page.
@@ -87,9 +72,7 @@ function earliestCapture(
 
   let earliest: Date | null = null;
   for (const file of files) {
-    const date = readExifCaptureDate(
-      path.join(EVENTS_ROOT, eventName, file),
-    );
+    const date = readExifCaptureDate(path.join(EVENTS_ROOT, eventName, file));
     if (date && (!earliest || date < earliest)) earliest = date;
   }
 
@@ -98,15 +81,29 @@ function earliestCapture(
     : null;
 }
 
-function dateLabel(year: number | null, monthIndex: number | null): string {
-  const month = monthIndex !== null ? MONTHS[monthIndex] : null;
+/** Month abbreviation in the active locale, uppercased ("MAY" / "MAI"). */
+function monthLabel(locale: string, monthIndex: number): string {
+  return new Intl.DateTimeFormat(locale, { month: "short" })
+    .format(new Date(2020, monthIndex, 1))
+    .replace(/\.$/, "")
+    .toUpperCase();
+}
+
+function dateLabel(
+  locale: string,
+  year: number | null,
+  monthIndex: number | null,
+): string {
+  const month = monthIndex !== null ? monthLabel(locale, monthIndex) : null;
   if (month && year !== null) return `${month} ${year}`;
   if (year !== null) return `${year}`;
   if (month) return month;
   return "—";
 }
 
-export async function listEvents(): Promise<EventCollection[]> {
+export async function listEvents(
+  locale: string = "en",
+): Promise<EventCollection[]> {
   const folders = listEventFolders();
 
   return Promise.all(
@@ -121,7 +118,7 @@ export async function listEvents(): Promise<EventCollection[]> {
         id: idFromName(name),
         year,
         monthIndex,
-        dateLabel: dateLabel(year, monthIndex),
+        dateLabel: dateLabel(locale, year, monthIndex),
         photos,
       } satisfies EventCollection;
     }),

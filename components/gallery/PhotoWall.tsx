@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { useMessages, useTranslations } from "next-intl";
 import type { Photo } from "@/lib/localImages";
-import { folderToLabel } from "@/lib/folderLabel";
+import { categoryLabelFromMap } from "@/lib/folderLabel";
 import { Lightbox } from "./Lightbox";
 
 const ease = "cubic-bezier(0.16,1,0.3,1)";
@@ -27,6 +28,8 @@ export function PhotoWall({
   layout = "default",
   eagerCount = DEFAULT_EAGER_COUNT,
 }: PhotoWallProps) {
+  const t = useTranslations("lightbox");
+  const categoryLabels = useMessages().gallery.categories;
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
@@ -40,10 +43,13 @@ export function PhotoWall({
         style={{ columnGap: "12px" }}
       >
         {photos.map((photo, idx) => {
-          const seriesLabel = folderToLabel(photo.folder);
+          const seriesLabel = categoryLabelFromMap(
+            photo.folder,
+            categoryLabels,
+          );
           const alt = label
-            ? `Photograph from ${label}`
-            : `Photograph from the ${seriesLabel} series`;
+            ? t("photoAltAlbum", { label })
+            : t("photoAltSeries", { series: seriesLabel });
           return (
             <button
               key={photo.url}

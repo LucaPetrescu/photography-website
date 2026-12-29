@@ -1,14 +1,8 @@
-import {
-  folderToLabel,
-  listFolders,
-  listPhotos,
-  type Photo,
-} from "./localImages";
+import { listFolders, listPhotos, type Photo } from "./localImages";
 import { listEvents } from "./events";
 
 export type GallerySeries = {
   slug: string;
-  label: string;
   cover: Photo;
   count: number;
 };
@@ -17,6 +11,9 @@ export type GallerySeries = {
  * Gallery index rows. The "events" category is an archive of event folders,
  * so its cover/count come from the event collections rather than from files
  * sitting directly in public/assets/events.
+ *
+ * Labels are resolved in the page from `gallery.categories` so this module
+ * stays locale-agnostic.
  */
 export async function listGallerySeries(): Promise<GallerySeries[]> {
   const folders = listFolders().filter((folder) => folder !== "events");
@@ -32,7 +29,6 @@ export async function listGallerySeries(): Promise<GallerySeries[]> {
   if (eventsCover) {
     series.push({
       slug: "events",
-      label: "Events",
       cover: eventsCover,
       count: eventPhotos.length,
     });
@@ -43,7 +39,6 @@ export async function listGallerySeries(): Promise<GallerySeries[]> {
     if (!cover) return;
     series.push({
       slug: folder,
-      label: folderToLabel(folder),
       cover,
       count: photosByFolder[index].length,
     });

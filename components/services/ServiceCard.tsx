@@ -1,3 +1,4 @@
+import { useMessages } from "next-intl";
 import type { Service } from "@/lib/services";
 
 export function ServiceCard({
@@ -7,6 +8,7 @@ export function ServiceCard({
   service: Service;
   index: number;
 }) {
+  const copy = useMessages().servicesPage.items[service.id];
   const num = String(index + 1).padStart(2, "0");
   const Icon = service.icon;
 
@@ -26,33 +28,31 @@ export function ServiceCard({
             className="text-muted"
             aria-hidden="true"
           />
-          <h2 className="font-display text-h2 font-normal">{service.name}</h2>
+          <h2 className="font-display text-h2 font-normal">{copy.name}</h2>
         </div>
       </div>
 
       <div className="mt-6 max-w-[52ch] md:mt-0">
-        <p className="text-body-lg text-muted">{service.description}</p>
+        <p className="text-body-lg text-muted">{copy.description}</p>
 
         {/* Price block — DESIGN.md "Service Pricing" (Option B).
             Always visible at rest, never a hover-only reveal. */}
         <div className="mt-6 w-fit min-w-[180px] rounded-md border border-border bg-surface p-4">
-          {service.priceTag ? (
+          {copy.priceTag ? (
             <p className="text-eyebrow uppercase text-subtle">
-              {service.priceTag}
+              {copy.priceTag}
             </p>
           ) : null}
           <p className="mt-1.5 font-display text-price font-normal text-text">
-            {service.priceLabel}
+            {copy.priceLabel}
           </p>
-          {service.priceMeta ? (
-            <p className="mt-1.5 text-body-sm text-muted">
-              {service.priceMeta}
-            </p>
+          {copy.priceMeta ? (
+            <p className="mt-1.5 text-body-sm text-muted">{copy.priceMeta}</p>
           ) : null}
         </div>
 
         <ul className="mt-6 grid gap-2">
-          {service.details.map((detail) => (
+          {copy.details.map((detail) => (
             <li
               key={detail}
               className="flex items-start gap-2 text-[0.875rem] text-muted"

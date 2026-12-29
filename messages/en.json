@@ -1,0 +1,305 @@
+{
+  "metadata": {
+    "siteTitle": "Luca Petrescu Photography — Private Sessions, Events & Personalized Photography",
+    "description": "Private sessions, events, and personalized shoots — direct with Luca, based in Bucharest, Romania.",
+    "aboutTitle": "About Me",
+    "aboutDescription": "Luca Petrescu is a photographer based in Bucharest, Romania, working directly with clients on private sessions, events, and personalized shoots.",
+    "servicesTitle": "Services",
+    "servicesDescription": "Private sessions, event coverage, and personalized photography packages from Luca Petrescu.",
+    "galleryTitle": "Gallery",
+    "galleryDescription": "Photography gallery by Luca Petrescu — private sessions, events, and personalized work, based in Bucharest, Romania.",
+    "eventsTitle": "Events",
+    "eventsDescription": "Event photography by Luca Petrescu — every event, filed under its name and the year it happened.",
+    "gearTitle": "Gear I Use",
+    "gearDescription": "The camera body and lenses Luca Petrescu carries into the field — a Nikon D750 with two Tamron and Nikkor lenses.",
+    "contactTitle": "Contact",
+    "contactDescription": "Get in touch with Luca Petrescu about private sessions, events, or a personalized shoot.",
+    "categoryDescription": "{category} photography by Luca Petrescu."
+  },
+  "nav": {
+    "overview": "Overview",
+    "gallery": "Gallery",
+    "services": "Services",
+    "about": "About Me",
+    "gear": "Gear I Use",
+    "contact": "Contact",
+    "whatIDo": "What I Do"
+  },
+  "a11y": {
+    "skipToContent": "Skip to content",
+    "primaryNav": "Primary",
+    "mobileNav": "Mobile",
+    "footerNav": "Footer",
+    "openNav": "Open navigation menu",
+    "closeNav": "Close navigation menu",
+    "navDescription": "Main site navigation links.",
+    "localeSwitcher": "Language",
+    "localeName": "English",
+    "localeAnnouncement": "Language switched to {language}.",
+    "heroRegion": "Introduction",
+    "instagram": "Instagram",
+    "email": "Email"
+  },
+  "themeToggle": {
+    "toLight": "Switch to light mode",
+    "toDark": "Switch to dark mode"
+  },
+  "footer": {
+    "rights": "© {year} {name}. All rights reserved."
+  },
+  "common": {
+    "photoCount": "{count, plural, one {# photograph} other {# photographs}}",
+    "viewSeriesAria": "View {label} — {count, plural, one {# photograph} other {# photographs}}"
+  },
+  "home": {
+    "heroImageAlt": "Luca Petrescu - Photographer",
+    "heroEyebrow": "Private Sessions · Events · Personalized Shoots",
+    "heroLead": "Photography, direct — based in Bucharest, Romania.",
+    "heroCtaGallery": "Go to Gallery",
+    "heroCtaServices": "Explore Services",
+    "aboutHeading": "About My Work",
+    "aboutBody": "I shoot private sessions, events, and personalized commissions — real moments, handled directly and without a studio in between. Every shoot is planned around the people in it, not a template.",
+    "learnMore": "Learn More About Me",
+    "viewAll": "View All Projects"
+  },
+  "about": {
+    "eyebrow": "About",
+    "heading": "Hello — I’m Luca.",
+    "intro": "A photographer based in Bucharest, Romania, working directly with clients on private sessions, events, and personalized shoots.",
+    "imageAlt": "Luca Petrescu in his office",
+    "p1": "I work on my own, by choice. No studio and no account manager in the middle — you write to me, we plan the shoot together, and I’m the one behind the camera.",
+    "p2": "I like to plan ahead, so before the shoot we’ll go through exactly what you want: the kind of images, the location, the timing. Having that clear from the start keeps the session relaxed and lets us focus on the photos.",
+    "p3": "Sessions are professional, but relaxed. We do the work, and there’s room to chat along the way. I keep posing to a minimum and I’m happy to try your own ideas during the shoot. Mostly, I want you to feel comfortable enough that you stop thinking about the camera.",
+    "howIWorkHeading": "How I work",
+    "howIWorkP1": "I take on private sessions, events, and personalized commissions, planned around what you actually need.",
+    "howIWorkP2": "Individual / couple sessions and events are a fixed price. Personalized commissions are the only ones quoted separately.",
+    "bullets": {
+      "appointment": "Book an appointment by phone or through the contact form.",
+      "invoice": "Every service comes with an invoice.",
+      "deposit": "A deposit reserves your date."
+    },
+    "pinterest": "If you have a mood or vision board on Pinterest, send it over — it gives me a clear idea of what you’re after, and we can talk through the ideas together.",
+    "unsure": "Not sure which of those fits? That’s fine — reach out and we’ll figure it out together.",
+    "cta": "Start a conversation",
+    "facts": {
+      "basedLabel": "Based in",
+      "basedValue": "Bucharest",
+      "basedCaption": "Romania"
+    }
+  },
+  "servicesPage": {
+    "eyebrow": "Services",
+    "heading": "What I can shoot for you.",
+    "intro": "Three ways to work together — pick the one that fits, or get in touch and we’ll figure it out.",
+    "ctaText": "Ready to book, or still deciding? Tell me what you have in mind.",
+    "ctaButton": "Get in touch",
+    "items": {
+      "private-session": {
+        "name": "Private Session",
+        "description": "One-on-one portrait sessions — solo, couples, or family. Natural light, relaxed pacing, and a set of images that actually look like you.",
+        "details": [
+          "Individual, couple, or family portraits",
+          "On location or studio"
+        ],
+        "priceTag": "Session rate",
+        "priceLabel": "500 RON",
+        "priceMeta": "1–2 hours · photos within a week"
+      },
+      "events": {
+        "name": "Events",
+        "description": "Weddings, corporate events, birthdays, and everything in between. Documentary-style coverage that captures the moments you’d otherwise miss.",
+        "details": [
+          "Candid and posed moments",
+          "Quick-turnaround preview gallery (also within a week)"
+        ],
+        "priceTag": "Starting from",
+        "priceLabel": "3000 RON",
+        "priceMeta": "Half-day · full-day options available"
+      },
+      "personalized": {
+        "name": "Personalized Offer",
+        "description": "Not sure which category fits? Tell me what you have in mind and I’ll put together a package built around your budget, timeline, and location.",
+        "details": [
+          "Custom scope and pricing",
+          "Multi-day or recurring shoots welcome",
+          "A quick call or email to plan it out"
+        ],
+        "priceTag": "Pricing",
+        "priceLabel": "Custom quote",
+        "priceMeta": "Scoped to your brief"
+      }
+    }
+  },
+  "gallery": {
+    "eyebrow": "Gallery",
+    "heading": "The work, by series.",
+    "categories": {
+      "events": "Events",
+      "people": "People",
+      "places": "Places",
+      "studio": "Studio"
+    }
+  },
+  "eventsPage": {
+    "eyebrow": "Gallery · Events",
+    "heading": "Events.",
+    "intro": "Every event, filed under its name and the year it happened.",
+    "index": "Index",
+    "nameDate": "Name / Date",
+    "empty": "No events filed yet.",
+    "ctaText": "Have an event coming up? Tell me what you have in mind.",
+    "ctaButton": "Get in touch"
+  },
+  "lightbox": {
+    "photoAltAlbum": "Photograph from {label}",
+    "photoAltSeries": "Photograph from the {series} series",
+    "viewerLabel": "Image viewer",
+    "viewerRoleDescription": "image viewer",
+    "viewerDescription": "Full-size photograph, {current} of {total}",
+    "close": "Close viewer",
+    "previous": "Previous image",
+    "next": "Next image"
+  },
+  "gearPage": {
+    "eyebrow": "Gear I Use",
+    "heading": "The kit",
+    "intro": "People ask, so here it is. None of it matters as much as being there at the right hour — but a light, weather-sealed setup means I actually want to carry it up the hill.",
+    "noteTitle": "A note on links.",
+    "noteBody": "You won’t find any here — no affiliate trackers, no referral codes. I don’t earn anything if you buy. Use what you have; the best camera is the one you brought.",
+    "categories": {
+      "lenses": "Lenses"
+    },
+    "specLabels": {
+      "focal": "Focal",
+      "aperture": "Aperture"
+    },
+    "annotation": {
+      "subtitle": "Full-frame DSLR · 2014",
+      "imageAlt": "Nikon D750 camera, front view",
+      "items": {
+        "body": {
+          "label": "Magnesium alloy body",
+          "description": "Weather- and dust-sealed, 840 g with battery"
+        },
+        "mount": {
+          "label": "Nikon F-mount",
+          "description": "58 mm bayonet — fits all Nikon F lenses since 1959"
+        },
+        "grip": {
+          "label": "Rubberised grip",
+          "description": "Deep contoured grip for one-hand control"
+        },
+        "af-lamp": {
+          "label": "AF-assist lamp",
+          "description": "Fires in low-light to aid phase-detect autofocus"
+        },
+        "strap": {
+          "label": "Strap lug",
+          "description": "Triangular attachment point for camera straps"
+        }
+      }
+    },
+    "items": {
+      "tamron-24-70": {
+        "name": "Tamron 24-70mm f/2.8",
+        "description": "My most-used lens by far. Wide enough for big landscapes, long enough for tighter compositions — the one that stays mounted most days."
+      },
+      "tamron-70-200": {
+        "name": "Tamron 70-200mm f/2.8",
+        "description": "For compressing ridgelines and reaching distant weather. Heavy, but the reach and sharpness earn their place in the bag."
+      },
+      "nikkor-50": {
+        "name": "Nikkor 50mm f/1.8G",
+        "description": "Light, sharp, and kind to faces. The prime I reach for with portraits when I want a quiet background and a natural field of view."
+      }
+    }
+  },
+  "contactPage": {
+    "eyebrow": "Contact",
+    "heading": "Let’s make something.",
+    "intro": "Private sessions, events, or something personalized — tell me a little about what you have in mind and I’ll reply within a couple of days.",
+    "methodsHeading": "Contact Information",
+    "emailLabel": "Email",
+    "phoneLabel": "Phone",
+    "locationLabel": "Location",
+    "locationValue": "Bucharest, Romania"
+  },
+  "contactForm": {
+    "heading": "Send a Message",
+    "intro": "Fill out the form below and I’ll get back to you within a couple of days.",
+    "firstName": "First name",
+    "firstNamePlaceholder": "Your first name",
+    "lastName": "Last name",
+    "lastNamePlaceholder": "Your last name",
+    "email": "Email",
+    "emailPlaceholder": "you@example.com",
+    "phone": "Phone",
+    "phonePlaceholder": "+40 712 345 678",
+    "projectType": "What’s this about?",
+    "projectTypePlaceholder": "Select one",
+    "projectTypes": {
+      "private-session": "Private Session",
+      "events": "Events",
+      "personalized": "Personalized Offer",
+      "not-sure": "Not sure yet"
+    },
+    "message": "Message",
+    "messagePlaceholder": "Tell me about the project, dates, and location.",
+    "honeypotLabel": "Company",
+    "emailAlternative": "Prefer email?",
+    "submit": "Send message",
+    "sending": "Sending…",
+    "invalidCount": "{count, plural, one {There is one problem with the form.} other {There are # problems with the form.}}",
+    "errors": {
+      "firstNameRequired": "Please enter your first name.",
+      "firstNameTooLong": "That first name is a little too long.",
+      "lastNameRequired": "Please enter your last name.",
+      "lastNameTooLong": "That last name is a little too long.",
+      "emailInvalid": "Please enter a valid email address.",
+      "emailTooLong": "That email address is a little too long.",
+      "phoneRequired": "Please enter your phone number.",
+      "phoneTooLong": "That phone number is a little too long.",
+      "phoneInvalid": "Please enter a valid phone number.",
+      "projectTypeRequired": "Please choose what this is about.",
+      "messageTooShort": "Please add a short message so I know how to help.",
+      "messageTooLong": "That message is a little too long."
+    },
+    "submitErrors": {
+      "notConfigured": "Email isn’t configured yet. Please reach me directly at {email}.",
+      "sendFailed": "Something went wrong sending your message. Please email me directly at {email}."
+    }
+  },
+  "contactSuccess": {
+    "heading": "Thanks — your message is on its way.",
+    "body": "I read every note personally and usually reply within two days. If it’s urgent, you can always reach me directly at <mail>{email}</mail>.",
+    "sendAnother": "Send another message",
+    "backToGallery": "Back to the gallery"
+  },
+  "notFound": {
+    "title": "This frame doesn’t exist.",
+    "body": "The page you were looking for has moved or never existed. Let’s get you back to the work.",
+    "home": "Back home",
+    "gallery": "View the gallery"
+  },
+  "emails": {
+    "intakeSubject": "[Portfolio] {projectType} — {name}",
+    "receiptSubject": "Got your message — {brand}",
+    "intake": {
+      "from": "From",
+      "email": "Email",
+      "phone": "Phone",
+      "eventType": "Event type"
+    },
+    "receipt": {
+      "title": "Got your message.",
+      "summary": "SUMMARY",
+      "messageLabel": "YOUR MESSAGE, AS IT ARRIVED",
+      "nextLabel": "NEXT",
+      "nextBody": "I will get in contact with you within 2–3 days."
+    }
+  },
+  "opengraph": {
+    "eyebrow": "Private Sessions · Events · Personalized Shoots",
+    "footer": "Photography — Bucharest, Romania"
+  }
+}

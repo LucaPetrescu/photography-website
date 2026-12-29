@@ -221,6 +221,9 @@ body {
   html {
     scroll-behavior: auto;
   }
+  .language-switch-trail {
+    display: none;
+  }
   .reveal.is-visible {
     animation: revealFade 400ms ease both;
   }

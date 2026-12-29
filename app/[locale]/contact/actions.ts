@@ -3,12 +3,18 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { Resend } from "resend";
+import { hasLocale } from "next-intl";
+import { getMessages, getTranslations } from "next-intl/server";
+import { routing, type Locale } from "@/i18n/routing";
 import { siteConfig } from "@/lib/siteConfig";
+import { localePath } from "@/lib/localePath";
 import { renderIntakeEmail, renderReceiptEmail } from "@/lib/emailTemplates";
 import {
-  contactSchema,
-  type ContactState,
+  CONTACT_ERROR_KEYS,
+  createContactSchema,
+  type ContactErrorMessages,
   type ContactFieldErrors,
+  type ContactState,
   type ContactValues,
 } from "@/lib/validation";
 
@@ -28,16 +34,35 @@ function submittedValues(formData: FormData): ContactValues {
   };
 }
 
+function localeFromFormData(formData: FormData): Locale {
+  const value = formData.get("locale");
+  return typeof value === "string" && hasLocale(routing.locales, value)
+    ? value
+    : routing.defaultLocale;
+}
+
 export async function submitContact(
   _prevState: ContactState,
   formData: FormData,
 ): Promise<ContactState> {
+  const locale = localeFromFormData(formData);
+
   const honeypot = formData.get("company");
   if (typeof honeypot === "string" && honeypot.trim().length > 0) {
     return { ok: true };
   }
 
-  const parsed = contactSchema.safeParse({
+  const [tForm, tErrors] = await Promise.all([
+    getTranslations({ locale, namespace: "contactForm" }),
+    getTranslations({ locale, namespace: "contactForm.errors" }),
+  ]);
+
+  const errorMessages = Object.fromEntries(
+    CONTACT_ERROR_KEYS.map((key) => [key, tErrors(key)]),
+  ) as ContactErrorMessages;
+  const schema = createContactSchema(errorMessages);
+
+  const parsed = schema.safeParse({
     firstName: formData.get("firstName"),
     lastName: formData.get("lastName"),
     email: formData.get("email"),
@@ -58,12 +83,23 @@ export async function submitContact(
   const { firstName, lastName, email, phone, projectType, message } =
     parsed.data;
 
+  const [tEmails, messages] = await Promise.all([
+    getTranslations({ locale, namespace: "emails" }),
+    getMessages({ locale }),
+  ]);
+  const projectTypeLabel: string =
+    messages.contactForm.projectTypes[
+      projectType as keyof typeof messages.contactForm.projectTypes
+    ] ?? projectType;
+
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
     return {
       ok: false,
       errors: {},
-      formError: `Email isn't configured yet. Please reach me directly at ${siteConfig.email}.`,
+      formError: tForm("submitErrors.notConfigured", {
+        email: siteConfig.email,
+      }),
       values: submittedValues(formData),
     };
   }
@@ -74,20 +110,26 @@ export async function submitContact(
   const resend = new Resend(apiKey);
 
   try {
-    const intake = renderIntakeEmail({
-      firstName,
-      lastName,
-      email,
-      phone,
-      projectType,
-      message,
-    });
+    const intake = await renderIntakeEmail(
+      {
+        firstName,
+        lastName,
+        email,
+        phone,
+        projectType: projectTypeLabel,
+        message,
+      },
+      locale,
+    );
 
     const { error } = await resend.emails.send({
       from: `${siteConfig.brand} <${from}>`,
       to,
       replyTo: email,
-      subject: `[Portfolio] ${projectType} — ${firstName} ${lastName}`,
+      subject: tEmails("intakeSubject", {
+        projectType: projectTypeLabel,
+        name: `${firstName} ${lastName}`,
+      }),
       html: intake.html,
       text: intake.text,
     });
@@ -96,7 +138,9 @@ export async function submitContact(
       return {
         ok: false,
         errors: {},
-        formError: `Something went wrong sending your message. Please email me directly at ${siteConfig.email}.`,
+        formError: tForm("submitErrors.sendFailed", {
+          email: siteConfig.email,
+        }),
         values: submittedValues(formData),
       };
     }
@@ -104,20 +148,25 @@ export async function submitContact(
     return {
       ok: false,
       errors: {},
-      formError: `Something went wrong sending your message. Please email me directly at ${siteConfig.email}.`,
+      formError: tForm("submitErrors.sendFailed", {
+        email: siteConfig.email,
+      }),
       values: submittedValues(formData),
     };
   }
 
   if (!from.endsWith("@resend.dev")) {
     try {
-      const receipt = renderReceiptEmail({ projectType, message });
+      const receipt = await renderReceiptEmail(
+        { projectType: projectTypeLabel, message },
+        locale,
+      );
 
       const { error } = await resend.emails.send({
         from: `${siteConfig.brand} <${from}>`,
         to: email,
         replyTo: siteConfig.email,
-        subject: `Got your message — ${siteConfig.brand}`,
+        subject: tEmails("receiptSubject", { brand: siteConfig.brand }),
         html: receipt.html,
         text: receipt.text,
       });
@@ -134,5 +183,5 @@ export async function submitContact(
     );
   }
 
-  redirect("/contact?sent=1");
+  redirect(localePath(locale, "/contact?sent=1"));
 }
